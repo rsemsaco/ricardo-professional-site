@@ -1,0 +1,651 @@
+.content-section {
+  padding-block: var(--section-space);
+}
+
+.paper-band {
+  background: var(--color-paper-white);
+}
+
+.contrast-band {
+  --surface: var(--color-absolute-black);
+  --ink: var(--color-paper-white);
+  --muted: var(--color-muted-on-dark);
+  --rule: var(--color-rule-on-dark);
+
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.eyebrow {
+  color: var(--muted);
+  font: 600 0.8125rem/1.45 var(--font-inter-tight);
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+
+.section-header {
+  display: grid;
+  align-items: start;
+  gap: 0.75rem var(--column-gap);
+  margin-block-end: clamp(1.75rem, 4vw, 3.5rem);
+}
+
+.section-header .eyebrow {
+  grid-column: 1 / -1;
+}
+
+.section-header h2 {
+  max-inline-size: 24ch;
+  text-wrap: balance;
+}
+
+.section-header__text {
+  max-inline-size: 58ch;
+  color: var(--muted);
+  font-size: var(--text-large);
+}
+
+.action-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-block-size: var(--control-size);
+  padding: 0.6875rem 1rem;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-lg);
+  background: var(--ink);
+  color: var(--surface);
+  text-decoration: none;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  transition: background-color var(--transition-control), color var(--transition-control);
+}
+
+a.action-link--primary {
+  color: var(--color-paper-white);
+}
+
+.contrast-band a.action-link--primary {
+  color: var(--color-charcoal-ink);
+}
+
+.action-link:focus-visible {
+  outline-color: var(--ink);
+}
+
+.action-link--secondary {
+  gap: 0.625rem;
+  padding-inline: 0;
+  border-color: transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.action-link:disabled {
+  background: transparent;
+  color: var(--muted);
+  border-color: var(--rule);
+  font-weight: 500;
+}
+
+.action-link__arrow {
+  flex: none;
+  font-size: 1.125em;
+  text-decoration: none;
+}
+
+.experience-hero {
+  display: grid;
+  gap: 1.5rem var(--column-gap);
+  padding-block: clamp(2.75rem, 6.1vw, 5.75rem) clamp(3rem, 6vw, 5.5rem);
+}
+
+.experience-hero h1 {
+  margin-block-start: 0.875rem;
+  font-size: var(--text-hero);
+  font-weight: 600;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.experience-hero--psychology h1 {
+  max-inline-size: 12ch;
+}
+
+.experience-hero--data h1 {
+  max-inline-size: 13.5ch;
+}
+
+.experience-hero__body {
+  min-inline-size: 0;
+}
+
+.experience-hero__description {
+  max-inline-size: 49ch;
+  color: var(--color-graphite);
+  font-size: var(--text-large);
+}
+
+.experience-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem 1.125rem;
+  margin-block: 1.25rem;
+}
+
+.experience-hero__actions :disabled {
+  order: 1;
+}
+
+.experience-hero__meta {
+  display: grid;
+  gap: 0.375rem;
+  max-inline-size: 55ch;
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.experience-hero__meta p:first-child {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.profile-portrait {
+  min-inline-size: 0;
+}
+
+.profile-portrait img {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1.12;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+  object-position: 50% 40%;
+  background: var(--rule);
+}
+
+.profile-portrait figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding-block-start: 0.625rem;
+  margin-block-start: 0.625rem;
+  border-block-start: 1px solid var(--rule);
+  color: var(--muted);
+  font: 500 var(--text-nav)/1.4 var(--font-inter-tight);
+}
+
+.profile-portrait figcaption strong {
+  color: var(--ink);
+}
+
+.psychology-statement {
+  background: var(--color-paper-white);
+}
+
+.psychology-statement blockquote {
+  max-inline-size: 22ch;
+  padding-block: var(--section-space);
+  font-size: var(--text-editor);
+  font-weight: 600;
+  line-height: var(--leading-editor);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+.principle-list,
+.service-list,
+.role-list,
+.formation-list,
+.course-list {
+  border-block-start: 1px solid var(--rule);
+}
+
+.principle,
+.service,
+.role,
+.formation-list article,
+.course {
+  display: grid;
+  align-items: start;
+  gap: 0.625rem var(--column-gap);
+  padding-block: clamp(1.25rem, 2.5vw, 2.25rem);
+  border-block-end: 1px solid var(--rule);
+}
+
+.principle__label {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: var(--muted);
+  font: 500 var(--text-nav)/1.4 var(--font-inter-tight);
+}
+
+.principle__label span:first-child,
+.service__index,
+.formation-list strong {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.therapy-phrases,
+.spotlight-grid,
+.research-grid,
+.project-grid,
+.skill-grid,
+.testimonial-grid {
+  display: grid;
+  gap: 1.375rem var(--column-gap);
+}
+
+.therapy-phrases {
+  margin-block-start: 2rem;
+}
+
+.therapy-phrases blockquote {
+  padding-inline-start: 1rem;
+  border-inline-start: 1px solid var(--rule);
+  color: var(--muted);
+}
+
+.metric-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-block-end: var(--section-space);
+}
+
+.metric-list > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  border-block-start: 1px solid var(--rule);
+  padding-block-start: 0.75rem;
+}
+
+.metric-list dt {
+  order: 1;
+  color: var(--muted);
+}
+
+.metric-list dd {
+  font-size: var(--text-section);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: var(--tracking-display);
+}
+
+.hospital-layout,
+.editorial-note,
+.data-positioning {
+  display: grid;
+  align-items: start;
+  gap: 1.5rem var(--column-gap);
+}
+
+.hospital-layout .section-header,
+.data-positioning .section-header,
+.contrast-band .section-header:last-child,
+.final-call .section-header {
+  margin-block-end: 0;
+}
+
+.hospital-list {
+  padding-inline-start: 1.75rem;
+  list-style-type: decimal-leading-zero;
+}
+
+.hospital-list li {
+  padding: 0.875rem 0 0.875rem 0.375rem;
+  border-block-end: 1px solid var(--rule);
+}
+
+.hospital-list li:first-child {
+  border-block-start: 1px solid var(--rule);
+}
+
+.hospital-list li::marker {
+  color: var(--muted);
+  font: 500 var(--text-nav)/1.4 var(--font-inter-tight);
+}
+
+.hospital-list h3 {
+  margin-block-end: 0.375rem;
+  font-size: 1.25rem;
+}
+
+.spotlight-grid,
+.editorial-note {
+  margin-block-start: clamp(2rem, 4vw, 3.5rem);
+}
+
+.spotlight-grid article,
+.editorial-note {
+  background: var(--color-paper-white);
+  padding: clamp(1.25rem, 2.8vw, 2.5rem);
+}
+
+.spotlight-grid h3,
+.editorial-note h3 {
+  margin-block: 0.5rem 0.75rem;
+}
+
+.paper-band .editorial-note {
+  background: var(--color-studio-canvas);
+}
+
+.research-grid article,
+.skill-grid article {
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--rule);
+}
+
+.research-grid h3,
+.skill-grid h3 {
+  margin-block-end: 0.75rem;
+}
+
+.modality-block {
+  margin-block-start: var(--section-space);
+}
+
+.modality-list {
+  padding-inline-start: 1.5rem;
+}
+
+.modality-list li + li {
+  margin-block-start: 1.5rem;
+}
+
+.final-call {
+  display: grid;
+  justify-items: start;
+  gap: 1.5rem;
+}
+
+.final-call .section-header h2 {
+  max-inline-size: 23ch;
+  font-size: var(--text-editor);
+  font-weight: 600;
+}
+
+.clinical-note {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.data-positioning .section-header h2 {
+  max-inline-size: 19ch;
+  font-weight: 600;
+}
+
+.data-positioning .profile-portrait img {
+  aspect-ratio: 1.2;
+  object-position: 50% 33%;
+}
+
+.method-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0.625rem;
+  margin-block-start: 1.5rem;
+  padding-block-start: 0.875rem;
+  border-block-start: 1px solid var(--rule);
+  color: var(--muted);
+  font: 500 var(--text-nav)/1.45 var(--font-inter-tight);
+  list-style: none;
+}
+
+.method-flow li + li::before {
+  display: inline-block;
+  inline-size: 0.875rem;
+  margin-inline-end: 0.625rem;
+  border-block-start: 1px solid currentColor;
+  vertical-align: middle;
+  content: '';
+}
+
+.service__index {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.service__tagline,
+.project__kicker {
+  margin-block-start: 0.5rem;
+  color: var(--muted);
+}
+
+.service__detail .action-link,
+.project__details .action-link,
+.course .action-link,
+.speaking-panel .action-link {
+  margin-block-start: 0.75rem;
+}
+
+.project {
+  display: grid;
+  align-content: start;
+  gap: 1rem var(--column-gap);
+  border-block-start: 1px solid var(--rule);
+  padding-block-start: 1rem;
+}
+
+.project--featured {
+  align-items: end;
+  gap: 2rem var(--column-gap);
+  padding: clamp(1.5rem, 5vw, 4.5rem);
+  margin-block-end: clamp(1.5rem, 4vw, 3.5rem);
+  border: 0;
+  border-radius: var(--radius-lg);
+}
+
+.project--featured h3 {
+  max-inline-size: 13ch;
+  font-size: var(--text-editor);
+  font-weight: 600;
+}
+
+.project__title .eyebrow {
+  margin-block-end: 0.625rem;
+}
+
+.project__details .topics-list {
+  margin-block-start: 0.75rem;
+}
+
+.topics-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.875rem;
+  list-style: none;
+}
+
+.topics-list li {
+  padding-block: 0.25rem;
+  border-block-end: 1px solid var(--rule);
+  color: var(--muted);
+  font: 500 var(--text-nav)/1.35 var(--font-inter-tight);
+}
+
+.data-health {
+  padding-block-end: 0;
+}
+
+.data-roles {
+  margin-block-start: clamp(2rem, 3vw, 3rem);
+  border-block-start: 1px solid var(--rule);
+}
+
+.role h3 {
+  margin-block-start: 0.375rem;
+}
+
+.testimonial {
+  display: grid;
+  align-content: start;
+  gap: 0.875rem;
+  padding-block-start: 1.25rem;
+  border-block-start: 1px solid var(--rule);
+}
+
+.testimonial blockquote {
+  padding-inline-start: 1rem;
+  border-inline-start: 1px solid var(--rule);
+  font-size: var(--text-large);
+  letter-spacing: -0.025em;
+}
+
+.testimonial figcaption,
+.testimonial__project {
+  display: grid;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.testimonial figcaption strong,
+.testimonial__project strong {
+  color: var(--ink);
+}
+
+.course {
+  justify-items: start;
+}
+
+.course strong {
+  font-size: 0.9375rem;
+}
+
+.speaking-panel .topics-list {
+  align-self: center;
+}
+
+@media (min-width: 40rem) {
+  .section-header {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+
+  .section-header__text {
+    grid-column: 2;
+  }
+
+  .spotlight-grid,
+  .research-grid,
+  .project-grid,
+  .skill-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .principle,
+  .formation-list article {
+    grid-template-columns: minmax(0, 0.6fr) minmax(0, 1fr) minmax(0, 1.5fr);
+  }
+
+  .service {
+    grid-template-columns: minmax(2rem, 0.25fr) minmax(0, 1.25fr) minmax(0, 1.5fr);
+  }
+
+  .role,
+  .editorial-note {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  }
+
+  .course-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--column-gap);
+  }
+
+  .course {
+    grid-template-rows: auto auto auto 1fr auto;
+  }
+
+  .metric-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 52rem) {
+  .experience-hero--psychology {
+    grid-template-columns: minmax(0, 1.19fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    align-items: start;
+  }
+
+  .experience-hero--psychology .profile-portrait {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+
+  .experience-hero--data {
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .experience-hero--data .experience-hero__body {
+    margin-block-start: clamp(2rem, 4.2vw, 4.5rem);
+  }
+
+  .data-positioning,
+  .hospital-layout {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .data-positioning .section-header,
+  .hospital-layout .section-header,
+  .final-call .section-header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .data-positioning .section-header__text,
+  .hospital-layout .section-header__text,
+  .final-call .section-header__text {
+    grid-column: 1;
+  }
+
+  .psychology-statement blockquote {
+    margin-inline-start: 10%;
+  }
+
+  .metric-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .therapy-phrases,
+  .testimonial-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .project--featured {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+}
+
+@media (hover: hover) {
+  a.action-link--primary:hover {
+    background: var(--color-graphite);
+  }
+
+  .contrast-band a.action-link--primary:hover {
+    background: var(--color-studio-canvas);
+  }
+
+  .action-link--secondary:hover {
+    text-decoration-thickness: 2px;
+  }
+}

@@ -86,3 +86,21 @@ O GitHub Actions executa o build em branches de trabalho, PRs e `main`.
 ## Publicação
 
 O site ainda **não está publicado**. Configuração final de GitHub Pages, domínio, SEO de lançamento, fotografias e auditoria visual final ficam para a Etapa 3.
+
+## Experimento 01 — Studio Editorial
+
+Commit-base comum para comparação com os Designs 02 e 03: `1dac0e5559154f155bca67e3b60ab48cc24eb90a`.
+
+Para avaliar o build localmente, use Node.js 22.12+:
+
+```bash
+git clone --branch experiment/redesign-01-studio https://github.com/rsemsaco/ricardo-professional-site.git
+cd ricardo-professional-site
+npm install --ignore-scripts
+npm run build
+npm run preview -- --host 127.0.0.1
+```
+
+Abra `http://127.0.0.1:4173/psicologia` e `http://127.0.0.1:4173/dados`. Os servidores locais do Vite bloqueiam o carregamento do script externo do Google Analytics. A tag e o Consent Mode do HTML compilado são os mesmos da versão-base.
+
+A tipografia segue a escala 80/64/48, com dimensões fluidas, entrelinha de 1,6 no corpo e de 1,08 nos títulos de 64 px. Inter e Inter Tight são servidas localmente. O preto é sólido nas seções de contraste. Os retratos usam versões WebP derivadas dos JPGs já existentes. Sem imagens de produto no repositório, o portfólio usa composições tipográficas com os títulos, textos e links de origem.

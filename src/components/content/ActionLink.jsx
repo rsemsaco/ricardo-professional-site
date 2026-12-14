@@ -45,7 +45,7 @@ export default function ActionLink({
       onClick={handleClick}
     >
       <span>{children}</span>
-      <span className="action-link__arrow" aria-hidden="true">↗</span>
+      <span className="action-link__arrow" aria-hidden="true">{isExternal ? '↗' : '↓'}</span>
     </a>
   )
 }

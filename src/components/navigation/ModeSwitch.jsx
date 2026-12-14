@@ -32,16 +32,10 @@ export default function ModeSwitch({ mode, onModeChange }) {
 
   return (
     <nav className="mode-switch" aria-label="Alternar área profissional">
-      <span className="mode-switch__track" aria-hidden="true">
-        <span
-          className={`mode-switch__indicator mode-switch__indicator--${mode}`}
-        />
-      </span>
-
       {options.map((option) => (
         <a
           key={option.mode}
-          className={`mode-switch__option ${mode === option.mode ? 'is-active' : ''}`}
+          className="mode-switch__option"
           href={getModePath(option.mode)}
           aria-current={mode === option.mode ? 'page' : undefined}
           onClick={(event) => handleClick(event, option.mode)}
