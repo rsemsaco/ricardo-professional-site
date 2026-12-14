@@ -1,188 +1,171 @@
 import ActionLink from '../components/content/ActionLink.jsx'
-import Reveal from '../components/content/Reveal.jsx'
 import SectionHeader from '../components/content/SectionHeader.jsx'
+import ProfilePortrait from '../components/media/ProfilePortrait.jsx'
 import FoundationHero from '../sections/FoundationHero.jsx'
-import { psychologyContent } from '../data/psychologyContent.js'
+import { psychologyContent as content } from '../data/psychologyContent.js'
 import { siteConfig } from '../data/siteConfig.js'
 
 export default function PsychologyPage() {
-  const bookingEnabled = siteConfig.psychology.bookingEnabled && Boolean(siteConfig.psychology.crp)
-  const credential = siteConfig.psychology.crp
-    ? `Ricardo Maggessi · Psicólogo · CRP ${siteConfig.psychology.crp}`
+  const { bookingEnabled: canBook, bookingMessageKey, crp, pendingNotice } = siteConfig.psychology
+  const bookingEnabled = canBook && Boolean(crp)
+  const credential = crp
+    ? `Ricardo Maggessi · Psicólogo · CRP ${crp}`
     : 'Psicologia USP · FAP · Saúde e contexto hospitalar'
 
   const hero = bookingEnabled
-    ? psychologyContent.hero
+    ? content.hero
     : {
-        ...psychologyContent.hero,
+        ...content.hero,
         title: 'Psicologia que acontece na relação.',
         description:
           'Minha trajetória em Psicologia conecta formação clínica supervisionada em FAP, experiência hospitalar, pesquisa e uma leitura contextual do comportamento humano.',
       }
 
   return (
-    <div className="experience-page experience-page--psychology">
-      <div className="psychology-ambient" aria-hidden="true">
-        <span className="psychology-orb psychology-orb--one" />
-        <span className="psychology-orb psychology-orb--two" />
-        <svg className="psychology-ambient__curve" viewBox="0 0 1200 400" preserveAspectRatio="none">
-          <path d="M-40 250 C 230 30, 460 420, 720 180 S 1020 110, 1240 250" />
-        </svg>
-      </div>
-
+    <div className="experience-page">
       <div className="page-container">
         <FoundationHero
           {...hero}
           mode="psychology"
-          photoLabel="Ricardo · Psicologia"
-          photoPath={siteConfig.media.psychologyProfile}
-          photoId="psychology-profile"
+          portrait={(
+            <ProfilePortrait
+              mode="psychology"
+              label="Ricardo · Psicologia"
+              path="images/psychology/ricardo-psychology-editorial.webp"
+              id="psychology-profile"
+              aboveFold
+            />
+          )}
           primaryAction={{
             label: bookingEnabled ? 'Agendar consulta' : 'Psicoterapia — em breve',
-            messageKey: siteConfig.psychology.bookingMessageKey,
+            messageKey: bookingMessageKey,
             disabled: !bookingEnabled,
             ariaLabel: bookingEnabled ? 'Agendar consulta por WhatsApp' : 'Psicoterapia em breve',
           }}
-          secondaryAction={psychologyContent.hero.secondaryCta}
+          secondaryAction={content.hero.secondaryCta}
           credential={credential}
-          notice={!bookingEnabled ? siteConfig.psychology.pendingNotice : null}
+          notice={bookingEnabled ? null : pendingNotice}
         />
-
-        <Reveal className="psychology-statement">
-          <p>O que acontece nas nossas relações muitas vezes também aparece dentro da terapia.</p>
-        </Reveal>
-
-        <section id="abordagem" className="content-section psychology-fap">
-          <Reveal>
-            <SectionHeader eyebrow={psychologyContent.fap.eyebrow} title={psychologyContent.fap.title} text={psychologyContent.fap.lead} />
-          </Reveal>
-
-          <div className="principle-grid">
-            {psychologyContent.fap.principles.map((item, index) => (
-              <Reveal key={item.title} delay={index * 70} className="principle-card">
-                <span className="principle-card__index">{item.index}</span>
-                <span className="principle-card__label">{item.label}</span>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </Reveal>
-            ))}
-          </div>
-
-          <div className="therapy-phrases">
-            {psychologyContent.fap.phrases.map((phrase, index) => (
-              <Reveal key={phrase} delay={index * 60}>
-                <blockquote>{phrase}</blockquote>
-              </Reveal>
-            ))}
-          </div>
-        </section>
-
-        {bookingEnabled ? (
-          <section id="atendimentos" className="content-section psychology-care">
-            <Reveal>
-              <SectionHeader eyebrow={psychologyContent.demands.eyebrow} title={psychologyContent.demands.title} text={psychologyContent.demands.intro} />
-            </Reveal>
-            <div className="demand-cloud">
-              {psychologyContent.demands.items.map((item, index) => (
-                <Reveal key={item} delay={(index % 5) * 45} className="demand-chip"><span>{item}</span></Reveal>
-              ))}
-            </div>
-
-            <div className="modality-block">
-              <Reveal><SectionHeader eyebrow={psychologyContent.modalities.eyebrow} title={psychologyContent.modalities.title} /></Reveal>
-              <div className="modality-grid">
-                {psychologyContent.modalities.items.map((item, index) => (
-                  <Reveal key={item.title} delay={index * 70} className="modality-card">
-                    <span className="card-number">0{index + 1}</span><h3>{item.title}</h3><p>{item.text}</p>
-                  </Reveal>
-                ))}
-              </div>
-            </div>
-          </section>
-        ) : (
-          <section id="atendimentos" className="content-section psychology-prelaunch-section">
-            <Reveal className="psychology-prelaunch-panel">
-              <div>
-                <p className="eyebrow">Área clínica · pré-lançamento</p>
-                <h2>Psicoterapia — em breve.</h2>
-                <p>
-                  Esta versão pública apresenta minha trajetória, abordagem e experiência em Psicologia. Informações de atendimento, modalidades e agendamento serão disponibilizadas quando a área profissional estiver habilitada para publicação.
-                </p>
-              </div>
-              <div className="prelaunch-orbit" aria-hidden="true"><span /><span /><span /></div>
-            </Reveal>
-          </section>
-        )}
-
-        <section id="experiencia" className="content-section psychology-experience">
-          <Reveal><SectionHeader eyebrow={psychologyContent.experience.eyebrow} title={psychologyContent.experience.title} /></Reveal>
-          <div className="metric-grid">
-            {psychologyContent.experience.metrics.map((item, index) => (
-              <Reveal key={item.value + item.label} delay={index * 70} className="metric-card">
-                <strong>{item.value}</strong><span>{item.label}</span>
-              </Reveal>
-            ))}
-          </div>
-
-          <div className="hospital-block">
-            <Reveal><SectionHeader eyebrow={psychologyContent.hospital.eyebrow} title={psychologyContent.hospital.title} text={psychologyContent.hospital.intro} /></Reveal>
-            <div className="hospital-path" aria-label="Áreas de experiência no HCor">
-              {psychologyContent.hospital.areas.map((area, index) => (
-                <Reveal key={area.title} delay={(index % 3) * 60} className="hospital-stop">
-                  <span>{String(index + 1).padStart(2, '0')}</span>
-                  <div><h3>{area.title}</h3><p>{area.text}</p></div>
-                </Reveal>
-              ))}
-            </div>
-            <div className="spotlight-grid">
-              {psychologyContent.hospital.spotlights.map((item, index) => (
-                <Reveal key={item.label} delay={index * 80} className="spotlight-card">
-                  <span className="eyebrow">{item.label}</span><h3>{item.title}</h3><p>{item.text}</p>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="formacao" className="content-section psychology-formation">
-          <Reveal><SectionHeader eyebrow={psychologyContent.formation.eyebrow} title={psychologyContent.formation.title} text={psychologyContent.formation.intro} /></Reveal>
-          <div className="formation-grid">
-            {psychologyContent.formation.cards.map((item, index) => (
-              <Reveal key={item.title} delay={index * 70} className="formation-card">
-                <strong>{item.value}</strong><h3>{item.title}</h3><p>{item.text}</p>
-              </Reveal>
-            ))}
-          </div>
-        </section>
-
-        <section id="pesquisa" className="content-section psychology-research">
-          <Reveal><SectionHeader eyebrow={psychologyContent.research.eyebrow} title={psychologyContent.research.title} /></Reveal>
-          <div className="research-grid">
-            {psychologyContent.research.items.map((item, index) => (
-              <Reveal key={item.title} delay={(index % 2) * 70} className="research-card">
-                <h3>{item.title}</h3><p>{item.text}</p>
-              </Reveal>
-            ))}
-          </div>
-          <Reveal className="education-band">
-            <div><p className="eyebrow">{psychologyContent.education.eyebrow}</p><h3>{psychologyContent.education.title}</h3></div>
-            <p>{psychologyContent.education.text}</p>
-          </Reveal>
-        </section>
-
-        <section className="psychology-final-cta">
-          <Reveal>
-            <p className="eyebrow">{bookingEnabled ? psychologyContent.finalCta.eyebrow : 'Próxima etapa'}</p>
-            <h2>{bookingEnabled ? psychologyContent.finalCta.title : 'Psicoterapia — em breve.'}</h2>
-            <p>{bookingEnabled ? psychologyContent.finalCta.text : 'A área de atendimento será ativada nesta mesma experiência quando as informações profissionais forem atualizadas.'}</p>
-            {bookingEnabled ? <ActionLink messageKey={siteConfig.psychology.bookingMessageKey}>Agendar consulta</ActionLink> : null}
-          </Reveal>
-        </section>
       </div>
 
-      <p className="clinical-note">
-        Conteúdo profissional e informativo. O atendimento psicológico não está habilitado nesta versão pública de pré-lançamento.
-      </p>
+      <div className="psychology-statement">
+        <div className="page-container">
+          <blockquote>O que acontece nas nossas relações muitas vezes também aparece dentro da terapia.</blockquote>
+        </div>
+      </div>
+
+      <section id="abordagem" className="page-container content-section">
+        <SectionHeader eyebrow={content.fap.eyebrow} title={content.fap.title} text={content.fap.lead} />
+        <div className="principle-list">
+          {content.fap.principles.map((item) => (
+            <article key={item.title} className="principle">
+              <div className="principle__label"><span>{item.index}</span><span>{item.label}</span></div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
+
+        <div className="therapy-phrases">
+          {content.fap.phrases.map((phrase) => <blockquote key={phrase}>{phrase}</blockquote>)}
+        </div>
+      </section>
+
+      {bookingEnabled ? (
+        <section id="atendimentos" className="page-container content-section psychology-care">
+          <SectionHeader eyebrow={content.demands.eyebrow} title={content.demands.title} text={content.demands.intro} />
+          <ul className="topics-list">
+            {content.demands.items.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+          <div className="modality-block">
+            <SectionHeader eyebrow={content.modalities.eyebrow} title={content.modalities.title} />
+            <ol className="modality-list">
+              {content.modalities.items.map((item) => (
+                <li key={item.title}><h3>{item.title}</h3><p>{item.text}</p></li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      ) : (
+        <section id="atendimentos" className="contrast-band">
+          <div className="page-container content-section">
+            <SectionHeader
+              eyebrow="Área clínica · pré-lançamento"
+              title="Psicoterapia — em breve."
+              text="Esta versão pública apresenta minha trajetória, abordagem e experiência em Psicologia. Informações de atendimento, modalidades e agendamento serão disponibilizadas quando a área profissional estiver habilitada para publicação."
+            />
+          </div>
+        </section>
+      )}
+
+      <section id="experiencia" className="page-container content-section">
+        <SectionHeader eyebrow={content.experience.eyebrow} title={content.experience.title} />
+        <dl className="metric-list">
+          {content.experience.metrics.map((item) => (
+            <div key={item.value + item.label}>
+              <dt>{item.label}</dt><dd>{item.value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <div className="hospital-layout">
+          <SectionHeader eyebrow={content.hospital.eyebrow} title={content.hospital.title} text={content.hospital.intro} />
+          <ol className="hospital-list" aria-label="Áreas de experiência no HCor">
+            {content.hospital.areas.map((area) => (
+              <li key={area.title}><h3>{area.title}</h3><p>{area.text}</p></li>
+            ))}
+          </ol>
+        </div>
+        <div className="spotlight-grid">
+          {content.hospital.spotlights.map((item) => (
+            <article key={item.label}>
+              <p className="eyebrow">{item.label}</p>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="formacao" className="paper-band">
+        <div className="page-container content-section">
+          <SectionHeader eyebrow={content.formation.eyebrow} title={content.formation.title} text={content.formation.intro} />
+          <div className="formation-list">
+            {content.formation.cards.map((item) => (
+              <article key={item.title}>
+                <strong>{item.value}</strong><h3>{item.title}</h3><p>{item.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="pesquisa" className="page-container content-section">
+        <SectionHeader eyebrow={content.research.eyebrow} title={content.research.title} />
+        <div className="research-grid">
+          {content.research.items.map((item) => (
+            <article key={item.title}><h3>{item.title}</h3><p>{item.text}</p></article>
+          ))}
+        </div>
+        <div className="editorial-note">
+          <div><p className="eyebrow">{content.education.eyebrow}</p><h3>{content.education.title}</h3></div>
+          <p>{content.education.text}</p>
+        </div>
+      </section>
+
+      <section className="paper-band">
+        <div className="page-container content-section final-call">
+          <SectionHeader
+            eyebrow={bookingEnabled ? content.finalCta.eyebrow : 'Próxima etapa'}
+            title={bookingEnabled ? content.finalCta.title : 'Psicoterapia — em breve.'}
+            text={bookingEnabled ? content.finalCta.text : 'A área de atendimento será ativada nesta mesma experiência quando as informações profissionais forem atualizadas.'}
+          />
+          {bookingEnabled && <ActionLink messageKey={bookingMessageKey}>Agendar consulta</ActionLink>}
+          <p className="clinical-note">
+            Conteúdo profissional e informativo. O atendimento psicológico não está habilitado nesta versão pública de pré-lançamento.
+          </p>
+        </div>
+      </section>
     </div>
   )
 }

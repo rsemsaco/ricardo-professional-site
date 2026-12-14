@@ -1,137 +1,183 @@
 import ActionLink from '../components/content/ActionLink.jsx'
-import Reveal from '../components/content/Reveal.jsx'
 import SectionHeader from '../components/content/SectionHeader.jsx'
+import ProfilePortrait from '../components/media/ProfilePortrait.jsx'
 import FoundationHero from '../sections/FoundationHero.jsx'
-import { dataContent } from '../data/dataContent.js'
-import { siteConfig } from '../data/siteConfig.js'
+import { dataContent as content } from '../data/dataContent.js'
 
-const nodes = Array.from({ length: 18 }, (_, index) => index)
+function Project({ project, featured = false }) {
+  return (
+    <article className={featured ? 'project project--featured contrast-band' : 'project'}>
+      <div className="project__title">
+        <p className="eyebrow">{project.type}</p>
+        <h3>{project.title}</h3>
+        <p className="project__kicker">{project.kicker}</p>
+      </div>
+      <div className="project__details">
+        <p>{project.text}</p>
+        <ul className="topics-list">
+          {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
+        </ul>
+        {project.href && (
+          <ActionLink href={project.href} variant={featured ? 'primary' : 'secondary'}>
+            {project.cta || 'Conhecer projeto'}
+          </ActionLink>
+        )}
+      </div>
+    </article>
+  )
+}
 
 export default function DataPage() {
-  return (
-    <div className="experience-page experience-page--data">
-      <div className="data-ambient" aria-hidden="true">
-        <div className="data-field" />
-        {nodes.map((node) => <span key={node} className="ambient-node" style={{ '--node-index': node }} />)}
-      </div>
+  const featuredProject = content.projects.find((project) => project.title === 'My Little CIF — MLCIF')
 
+  return (
+    <div className="experience-page">
       <div className="page-container">
         <FoundationHero
-          {...dataContent.hero}
+          {...content.hero}
           mode="data"
-          photoLabel="Ricardo · Dados"
-          photoPath={siteConfig.media.dataProfile}
-          photoId="data-profile"
-          primaryAction={dataContent.hero.primaryCta}
-          secondaryAction={dataContent.hero.secondaryCta}
+          primaryAction={content.hero.primaryCta}
+          secondaryAction={content.hero.secondaryCta}
           credential="Análise de Dados & Negócios · Psicologia · Tecnologia"
         />
-
-        <Reveal className="data-positioning">
-          <p className="eyebrow">{dataContent.positioning.eyebrow}</p>
-          <h2>{dataContent.positioning.title}</h2>
-          <p>{dataContent.positioning.text}</p>
-          <div className="mini-flow" aria-hidden="true"><span>problema</span><i /><span>estrutura</span><i /><span>dado</span><i /><span>decisão</span></div>
-        </Reveal>
-
-        <section id="solucoes" className="content-section data-services">
-          <Reveal><SectionHeader eyebrow="Soluções" title="Três frentes para organizar, analisar e construir." /></Reveal>
-          <div className="service-grid">
-            {dataContent.services.map((service, index) => (
-              <Reveal key={service.title} delay={index * 80} className="service-card">
-                <div className="service-card__top"><span>{service.index}</span><span>→</span></div>
-                <h3>{service.title}</h3><strong>{service.tagline}</strong><p>{service.text}</p>
-                <ActionLink messageKey={service.messageKey} variant="secondary">{service.cta}</ActionLink>
-              </Reveal>
-            ))}
-          </div>
-        </section>
-
-        <section className="content-section data-health">
-          <Reveal className="health-panel">
-            <div><p className="eyebrow">{dataContent.health.eyebrow}</p><h2>{dataContent.health.title}</h2></div>
-            <div><p>{dataContent.health.text}</p><div className="tag-row">{dataContent.health.chips.map((chip) => <span key={chip}>{chip}</span>)}</div></div>
-          </Reveal>
-        </section>
-
-        <section className="content-section data-roles">
-          <Reveal><SectionHeader eyebrow="Atuação" title="Cargos que conectam produto, saúde, educação e dados." /></Reveal>
-          <div className="role-list">
-            {dataContent.roles.map((item, index) => (
-              <Reveal key={item.role + item.organization} delay={index * 60} className="role-row">
-                <span className="role-row__index">0{index + 1}</span><div><strong>{item.role}</strong><h3>{item.organization}</h3></div><p>{item.text}</p>
-              </Reveal>
-            ))}
-          </div>
-        </section>
-
-        <section id="projetos" className="content-section data-projects">
-          <Reveal><SectionHeader eyebrow="Projetos" title="Problemas reais transformados em estrutura." text="Projetos em saúde, pesquisa, automação, ciência aberta e IA aplicada." /></Reveal>
-          <div className="project-grid">
-            {dataContent.projects.map((project, index) => (
-              <Reveal key={project.title} delay={(index % 3) * 70} className="project-card">
-                <div className="project-card__meta"><span>{project.type}</span><span>{String(index + 1).padStart(2, '0')}</span></div>
-                <h3>{project.title}</h3><strong>{project.kicker}</strong><p>{project.text}</p>
-                <div className="tag-row">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-                {project.href ? <ActionLink href={project.href} variant="secondary">{project.cta || 'Conhecer projeto'}</ActionLink> : null}
-              </Reveal>
-            ))}
-          </div>
-        </section>
-
-        <section id="cases" className="content-section data-cases">
-          <Reveal><SectionHeader eyebrow="Cases" title="Projetos que começaram com um problema concreto." text="Experiências de projetos em pesquisa, automação e organização de processos." /></Reveal>
-          <div className="testimonial-grid">
-            {dataContent.testimonials.map((item, index) => (
-              <Reveal key={item.name} delay={index * 70} className="testimonial-card">
-                <span className="quote-mark" aria-hidden="true">“</span><blockquote>{item.quote}</blockquote>
-                <div className="testimonial-card__person"><strong>{item.name}</strong><span>{item.role}</span></div>
-                <p className="testimonial-card__project"><strong>Projeto realizado por Ricardo</strong>{item.project}</p>
-              </Reveal>
-            ))}
-          </div>
-        </section>
-
-        <section id="skills" className="content-section data-skills">
-          <Reveal><SectionHeader eyebrow="Hard Skills" title="Ferramentas são meios. O foco continua sendo o problema." /></Reveal>
-          <div className="skill-grid">
-            {dataContent.skills.map((cluster, index) => (
-              <Reveal key={cluster.title} delay={index * 60} className="skill-cluster">
-                <h3>{cluster.title}</h3><div className="skill-list">{cluster.items.map((item) => <span key={item}>{item}</span>)}</div>
-              </Reveal>
-            ))}
-          </div>
-          <Reveal className="computing-band">
-            <div><p className="eyebrow">{dataContent.computingEducation.eyebrow}</p><h3>{dataContent.computingEducation.title}</h3></div><p>{dataContent.computingEducation.text}</p>
-          </Reveal>
-        </section>
-
-        <section id="cursos" className="content-section data-courses">
-          <Reveal><SectionHeader eyebrow="Cursos & Educação" title="Conhecimento também é produto." /></Reveal>
-          <div className="course-grid">
-            {dataContent.courses.map((course, index) => (
-              <Reveal key={course.title} delay={index * 80} className="course-card">
-                <span className="eyebrow">{course.type}</span><h3>{course.title}</h3><strong>{course.subtitle}</strong><p>{course.text}</p>
-                {course.href ? <ActionLink href={course.href} variant="secondary">{course.cta}</ActionLink> : null}
-                {course.messageKey ? <ActionLink messageKey={course.messageKey} variant="secondary">{course.cta}</ActionLink> : null}
-              </Reveal>
-            ))}
-          </div>
-
-          <Reveal className="speaking-panel">
-            <div><p className="eyebrow">{dataContent.speaking.eyebrow}</p><h2>{dataContent.speaking.title}</h2><ActionLink messageKey={dataContent.speaking.messageKey}>{dataContent.speaking.cta}</ActionLink></div>
-            <div className="speaking-topics">{dataContent.speaking.topics.map((topic) => <span key={topic}>{topic}</span>)}</div>
-          </Reveal>
-        </section>
-
-        <section className="data-final-cta">
-          <div className="decision-network" aria-hidden="true">{Array.from({ length: 12 }, (_, index) => <span key={index} style={{ '--network-index': index }} />)}</div>
-          <Reveal>
-            <p className="eyebrow">{dataContent.finalCta.eyebrow}</p><h2>{dataContent.finalCta.title}</h2><p>{dataContent.finalCta.text}</p>
-            <ActionLink messageKey={dataContent.finalCta.messageKey}>{dataContent.finalCta.cta}</ActionLink>
-          </Reveal>
-        </section>
       </div>
+
+      <section className="contrast-band">
+        <div className="page-container content-section data-positioning">
+          <div>
+            <SectionHeader eyebrow={content.positioning.eyebrow} title={content.positioning.title} text={content.positioning.text} />
+            <ol className="method-flow">
+              <li>problema</li><li>estrutura</li><li>dado</li><li>decisão</li>
+            </ol>
+          </div>
+          <ProfilePortrait
+            mode="data"
+            label="Ricardo · Dados"
+            path="images/data/ricardo-data-editorial.webp"
+            id="data-profile"
+          />
+        </div>
+      </section>
+
+      <section id="solucoes" className="page-container content-section">
+        <SectionHeader eyebrow="Soluções" title="Três frentes para organizar, analisar e construir." />
+        <div className="service-list">
+          {content.services.map((service) => (
+            <article key={service.title} className="service">
+              <span className="service__index">{service.index}</span>
+              <div>
+                <h3>{service.title}</h3>
+                <p className="service__tagline">{service.tagline}</p>
+              </div>
+              <div className="service__detail">
+                <p>{service.text}</p>
+                <ActionLink messageKey={service.messageKey} variant="secondary">{service.cta}</ActionLink>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="projetos" className="paper-band">
+        <div className="page-container content-section">
+          <SectionHeader eyebrow="Projetos" title="Problemas reais transformados em estrutura." text="Projetos em saúde, pesquisa, automação, ciência aberta e IA aplicada." />
+          {featuredProject && <Project project={featuredProject} featured />}
+          <div className="project-grid">
+            {content.projects.filter((project) => project !== featuredProject).map((project) => (
+              <Project key={project.title} project={project} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="page-container content-section data-health">
+        <SectionHeader eyebrow={content.health.eyebrow} title={content.health.title} text={content.health.text} />
+        <ul className="topics-list">
+          {content.health.chips.map((chip) => <li key={chip}>{chip}</li>)}
+        </ul>
+      </section>
+
+      <section className="page-container content-section data-roles">
+        <SectionHeader eyebrow="Atuação" title="Cargos que conectam produto, saúde, educação e dados." />
+        <div className="role-list">
+          {content.roles.map((item) => (
+            <article key={item.role + item.organization} className="role">
+              <div><p className="eyebrow">{item.role}</p><h3>{item.organization}</h3></div>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="cases" className="contrast-band">
+        <div className="page-container content-section">
+          <SectionHeader eyebrow="Cases" title="Projetos que começaram com um problema concreto." text="Experiências de projetos em pesquisa, automação e organização de processos." />
+          <div className="testimonial-grid">
+            {content.testimonials.map((item) => (
+              <figure key={item.name} className="testimonial">
+                <blockquote>{item.quote}</blockquote>
+                <figcaption>
+                  <strong>{item.name}</strong><span>{item.role}</span>
+                </figcaption>
+                <p className="testimonial__project"><strong>Projeto realizado por Ricardo</strong>{item.project}</p>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="skills" className="page-container content-section">
+        <SectionHeader eyebrow="Hard Skills" title="Ferramentas são meios. O foco continua sendo o problema." />
+        <div className="skill-grid">
+          {content.skills.map((cluster) => (
+            <article key={cluster.title}>
+              <h3>{cluster.title}</h3>
+              <ul className="topics-list">
+                {cluster.items.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+            </article>
+          ))}
+        </div>
+        <div className="editorial-note">
+          <div><p className="eyebrow">{content.computingEducation.eyebrow}</p><h3>{content.computingEducation.title}</h3></div>
+          <p>{content.computingEducation.text}</p>
+        </div>
+      </section>
+
+      <section id="cursos" className="paper-band">
+        <div className="page-container content-section">
+          <SectionHeader eyebrow="Cursos & Educação" title="Conhecimento também é produto." />
+          <div className="course-list">
+            {content.courses.map((course) => (
+              <article key={course.title} className="course">
+                <p className="eyebrow">{course.type}</p>
+                <h3>{course.title}</h3>
+                <strong>{course.subtitle}</strong>
+                <p>{course.text}</p>
+                <ActionLink href={course.href} messageKey={course.messageKey} variant="secondary">{course.cta}</ActionLink>
+              </article>
+            ))}
+          </div>
+
+          <div className="editorial-note speaking-panel">
+            <div>
+              <p className="eyebrow">{content.speaking.eyebrow}</p>
+              <h3>{content.speaking.title}</h3>
+              <ActionLink messageKey={content.speaking.messageKey}>{content.speaking.cta}</ActionLink>
+            </div>
+            <ul className="topics-list">
+              {content.speaking.topics.map((topic) => <li key={topic}>{topic}</li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="contrast-band">
+        <div className="page-container content-section final-call">
+          <SectionHeader eyebrow={content.finalCta.eyebrow} title={content.finalCta.title} text={content.finalCta.text} />
+          <ActionLink messageKey={content.finalCta.messageKey}>{content.finalCta.cta}</ActionLink>
+        </div>
+      </section>
     </div>
   )
 }

@@ -5,12 +5,7 @@ import { initializeAnalytics } from './analytics/ga4.js'
 import './styles/tokens.css'
 import './styles/global.css'
 import './styles/layout.css'
-import './styles/themes.css'
-import './styles/experience.css'
-import './styles/psychology.css'
-import './styles/data.css'
-import './styles/premium.css'
-import './styles/refinements.css'
+import './styles/editorial.css'
 import './styles/analytics.css'
 
 initializeAnalytics()

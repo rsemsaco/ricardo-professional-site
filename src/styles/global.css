@@ -3,79 +3,79 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  color-scheme: light;
 }
 
 body {
   margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
-  background: var(--color-off-white);
+  background: var(--surface);
+  color: var(--ink);
+  font: var(--text-body)/var(--leading-body) var(--font-inter);
+  -webkit-font-smoothing: antialiased;
 }
 
-body,
-button,
-a {
-  font: inherit;
+:where(h1, h2, h3, p, figure, blockquote, dl, dd, ol, ul) {
+  margin: 0;
 }
 
-button,
-a {
-  -webkit-tap-highlight-color: transparent;
+:where(ol, ul) {
+  padding: 0;
+}
+
+:where(h1, h2, h3, p, li, dd, blockquote) {
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3 {
+  line-height: var(--leading-editor);
+  letter-spacing: var(--tracking-display);
+}
+
+h2 {
+  font-size: var(--text-section);
+  font-weight: 700;
+}
+
+h3 {
+  font-size: clamp(1.35rem, 1.15rem + 0.85vw, 1.875rem);
+  font-weight: 600;
+}
+
+img {
+  display: block;
+  max-inline-size: 100%;
 }
 
 a {
   color: inherit;
 }
 
-img,
-picture,
-svg {
-  display: block;
-  max-width: 100%;
+button {
+  color: inherit;
+  font: inherit;
 }
 
-h1,
-h2,
-h3,
-p {
-  margin-top: 0;
+button:not(:disabled) {
+  cursor: pointer;
 }
 
-h1 {
-  max-width: 12ch;
-  margin-bottom: var(--space-4);
-  font-size: clamp(3rem, 7vw, 6.7rem);
-  font-weight: 750;
-  letter-spacing: -0.06em;
-  line-height: 0.93;
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
 }
 
-p {
-  line-height: 1.65;
+[id] {
+  scroll-margin-block-start: 1.25rem;
 }
 
-code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-}
-
-:focus-visible {
-  outline: 3px solid currentColor;
-  outline-offset: 4px;
-}
-
-::selection {
-  background: var(--color-beige);
-  color: var(--color-navy);
+@media (min-width: 1101px) {
+  [id] {
+    scroll-margin-block-start: 6rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  :root {
+    --transition-control: 0s;
   }
 }
