@@ -69,7 +69,7 @@ export default function SiteShell({ children, mode, paused, onModeChange }) {
         <div className="wrap site-footer__body">
           <div>
             <p className="micro">Ricardo Maggessi</p>
-            <h2>Contato<span className="accent">.</span></h2>
+            <h2>{mode === 'data' ? 'Vamos Construir' : 'Contato'}<span className="accent">.</span></h2>
           </div>
           <div className="site-footer__links">
             <nav aria-label="Perfis profissionais">

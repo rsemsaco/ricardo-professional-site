@@ -10,7 +10,7 @@ export const navigationByMode = {
     { label: 'Soluções', href: '#solucoes' },
     { label: 'Projetos', href: '#projetos' },
     { label: 'Cases', href: '#cases' },
-    { label: 'Skills', href: '#skills' },
-    { label: 'Cursos', href: '#cursos' },
+    { label: 'Competências', href: '#skills' },
+    { label: 'Formação', href: '#cursos' },
   ],
 }
