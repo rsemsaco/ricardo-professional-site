@@ -83,6 +83,37 @@ export const psychologyContent = {
       { value: 'HCor', label: 'experiência em Psicologia Hospitalar e Saúde' },
     ],
   },
+  clinicalTopics: {
+    eyebrow: 'Psicologia clínica',
+    title: 'Para além dos sintomas, existe uma história.',
+    intro: 'Meu interesse pela Psicologia nasce da curiosidade sobre como as pessoas constroem suas histórias e se relacionam. Minha formação na clínica, no hospital e na pesquisa ampliou esse olhar. A psicoterapia possibilita compreender o que sentimos, como nos relacionamos e por que certas dificuldades se repetem, considerando a história, o contexto e as necessidades de cada pessoa.',
+    items: [
+      {
+        title: 'Ansiedade, estresse e sobrecarga',
+        text: 'Compreender as circunstâncias relacionadas às preocupações, à tensão emocional e à sensação de esgotamento, explorando possibilidades de lidar com essas experiências.',
+      },
+      {
+        title: 'Relacionamentos e vínculos afetivos',
+        text: 'Refletir sobre dificuldades de comunicação, intimidade, estabelecimento de limites e padrões que se repetem nas relações.',
+      },
+      {
+        title: 'Autoestima e autocobrança',
+        text: 'Compreender como foram construídas as expectativas sobre si mesmo e como elas influenciam escolhas, emoções e comportamentos.',
+      },
+      {
+        title: 'Luto, perdas e mudanças',
+        text: 'Acolher experiências de perda, adoecimento e transições de vida, respeitando a singularidade de cada processo.',
+      },
+      {
+        title: 'Diagnósticos e singularidade',
+        text: 'Um diagnóstico pode orientar a compreensão de determinadas dificuldades, mas não define uma pessoa. A história de vida, os contextos e as necessidades individuais também são fundamentais para orientar o cuidado.',
+      },
+      {
+        title: 'Autoconhecimento e desenvolvimento pessoal',
+        text: 'A psicoterapia também pode ser um espaço para compreender melhor os próprios padrões, necessidades e valores, mesmo quando não existe um diagnóstico estabelecido.',
+      },
+    ],
+  },
   hospital: {
     eyebrow: 'Hospital do Coração — HCor',
     title: 'Psicologia onde a vida acontece em diferentes intensidades.',

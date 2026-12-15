@@ -52,10 +52,10 @@ export default function PsychologyPage() {
       </section>
 
       <section id="experiencia" className="wrap editorial-section split-section" tabIndex={-1}>
-        <Heading label={content.hospital.eyebrow} title="Psicologia dentro do hospital.">
-          No HCor, acompanhei pessoas e famílias em diferentes momentos do adoecimento, em diálogo com equipes multiprofissionais.
+        <Heading label={content.clinicalTopics.eyebrow} title={content.clinicalTopics.title}>
+          {content.clinicalTopics.intro}
         </Heading>
-        <DisclosureList items={content.hospital.areas} />
+        <DisclosureList items={content.clinicalTopics.items} />
       </section>
 
       <div className="wrap">
