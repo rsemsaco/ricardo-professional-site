@@ -51,7 +51,30 @@
 }
 
 :where(html[data-experience="psychology"]) .wordmark span { font-weight: 500; }
-:where(html[data-experience="psychology"]) .site-header .wordmark { display: grid; align-content: center; min-block-size: 44px; }
+:where(html[data-experience="psychology"]) .site-header .wordmark {
+  display: flex;
+  align-items: center;
+  gap: clamp(.35rem, 1vw, .65rem);
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 44px;
+}
+
+:where(html[data-experience="psychology"]) .site-header .wordmark__name {
+  display: grid;
+  min-inline-size: 0;
+  font-weight: 600;
+}
+
+:where(html[data-experience="psychology"]) .site-header .rm-monogram {
+  flex: none;
+  inline-size: clamp(1.65rem, 3vw, 2.65rem);
+  block-size: auto;
+}
+
+:where(html[data-experience="psychology"]) .site-header[data-scrolled="true"] .rm-monogram {
+  filter: brightness(0);
+}
 
 :where(html[data-experience="psychology"]) .section-nav { display: none; }
 
@@ -152,7 +175,7 @@
 }
 
 @media (min-width: 44rem) {
-  :where(html[data-experience="psychology"]) .site-header .wordmark { display: flex; gap: .23em; align-items: center; }
+  :where(html[data-experience="psychology"]) .site-header .wordmark__name { display: flex; gap: .23em; align-items: center; }
   :where(html[data-experience="psychology"]) .site-footer__grid { grid-template-columns: 1fr auto auto; align-items: start; }
 }
 

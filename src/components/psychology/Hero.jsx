@@ -1,17 +1,22 @@
+import { useState } from 'react'
+import { siteConfig } from '../../data/siteConfig.js'
 import ActionLink from './ActionLink.jsx'
 import Icon from './Icon.jsx'
 import LineArt from './LineArt.jsx'
 
 export function PsychologyPortrait() {
+  const [fallback, setFallback] = useState(false)
+  const photo = fallback ? 'images/psychology/ricardo-psychology-portrait.webp' : siteConfig.media.psychologyProfile
   return (
     <figure className="psychology-portrait" id="psychology-profile">
       <LineArt kind="relation" className="portrait-lines" />
       <div className="portrait-window"><img
         className="portrait-image"
-        src={import.meta.env.BASE_URL + 'images/psychology/ricardo-psychology-portrait.webp'}
+        src={import.meta.env.BASE_URL + photo}
+        onError={() => setFallback(true)}
         alt="Ricardo Maggessi em seu retrato profissional"
-        width="900"
-        height="900"
+        width={fallback ? 900 : 1254}
+        height={fallback ? 900 : 1254}
         decoding="async"
         loading="eager"
         fetchPriority="high"

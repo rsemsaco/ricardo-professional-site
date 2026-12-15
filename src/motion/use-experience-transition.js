@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { flushSync } from 'react-dom'
 import { ANALYTICS_EVENTS, trackEvent } from '../analytics/ga4.js'
 import { getModeFromPath, getModePath } from '../app/router.js'
+import { siteConfig } from '../data/siteConfig.js'
 import { easeBetween, mix } from './filaments.js'
 
 const preparation = new Map()
@@ -14,7 +15,7 @@ function prepare(mode) {
     const promises = fonts.map((font) => document.fonts.load(font))
     if (mode === 'psychology') {
       const photo = new Image()
-      photo.src = import.meta.env.BASE_URL + 'images/psychology/ricardo-psychology-portrait.webp'
+      photo.src = import.meta.env.BASE_URL + siteConfig.media.psychologyProfile
       promises.push(photo.decode())
     }
     preparation.set(mode, Promise.allSettled(promises))

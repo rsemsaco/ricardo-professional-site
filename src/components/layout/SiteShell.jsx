@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import AnalyticsConsent from '../analytics/AnalyticsConsent.jsx'
 import ActionLink from '../content/ActionLink.jsx'
 import ModeSwitch from '../navigation/ModeSwitch.jsx'
+import BrandMonogram from '../navigation/BrandMonogram.jsx'
 import { Icon } from '../observatory/Marks.jsx'
 import { ANALYTICS_EVENTS, trackEvent } from '../../analytics/ga4.js'
 import { siteConfig } from '../../data/siteConfig.js'
@@ -36,9 +37,11 @@ export default function SiteShell({ children, mode, paused, onModeChange }) {
       <header className="header">
         <div className="wrap header__inner">
           <a className="brand" href="#conteudo-principal" aria-label="Ricardo Maggessi, início">
-            <svg viewBox="0 0 34 32" width="30" height="29" fill="none" aria-hidden="true">
+            <BrandMonogram fallback={
+              <svg viewBox="0 0 34 32" width="30" height="29" fill="none" aria-hidden="true">
               <path d="M2 28V4h7c9 0 9 12 0 12H3m7 0 8 12V4l7 10 7-10v24" stroke="currentColor" strokeWidth="1.55" strokeLinejoin="round" />
             </svg>
+            } />
             <span>Ricardo <br />Maggessi</span>
           </a>
           <nav className="section-nav micro" aria-label="Seções da experiência">{sections('desktop')}</nav>

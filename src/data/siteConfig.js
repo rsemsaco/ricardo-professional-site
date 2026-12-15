@@ -41,7 +41,7 @@ export const siteConfig = {
     },
   },
   media: {
-    psychologyProfile: 'ricardo-psychology.jpg',
+    psychologyProfile: 'images/psychology/ricardo-profile.webp',
     dataProfile: 'ricardo-data.jpg',
   },
   deployment: {

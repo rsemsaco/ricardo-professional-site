@@ -135,7 +135,7 @@
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
-  object-position: 50% 43%;
+  object-position: 50% 0%;
 }
 
 :where(html[data-experience="psychology"]) .portrait-note {

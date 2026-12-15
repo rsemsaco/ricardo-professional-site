@@ -39,6 +39,12 @@
   letter-spacing: -.03em;
 }
 
+:where(html[data-experience="data"]) .brand .rm-monogram {
+  flex: none;
+  inline-size: clamp(2rem, 3vw, 2.65rem);
+  block-size: auto;
+}
+
 :where(html[data-experience="data"]) .brand > span { display: none; }
 
 :where(html[data-experience="data"]) .section-nav, :where(html[data-experience="data"]) .header__contact { display: none; }

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import AnalyticsConsent from './AnalyticsConsent.jsx'
+import BrandMonogram from '../navigation/BrandMonogram.jsx'
 import ModeSwitch from '../navigation/ModeSwitch.jsx'
 import Icon from './Icon.jsx'
 import { ANALYTICS_EVENTS, trackEvent } from '../../analytics/ga4.js'
@@ -47,7 +48,10 @@ export default function SiteShell({ children, mode, onModeChange }) {
       <div ref={marker} className="header-marker" aria-hidden="true" />
       <header className="site-header" data-scrolled={scrolled}>
         <div className="wrap site-header__inner">
-          <a className="wordmark" href="#conteudo-principal">Ricardo <span>Maggessi</span></a>
+          <a className="wordmark" href="#conteudo-principal" aria-label="Ricardo Maggessi, início">
+            <BrandMonogram />
+            <span className="wordmark__name">Ricardo <span>Maggessi</span></span>
+          </a>
           <nav className="section-nav" aria-label="Seções da experiência">{sectionLinks('desktop')}</nav>
           <ModeSwitch mode={mode} onModeChange={switchMode} />
           <details className="mobile-menu" ref={mobileMenu}>
