@@ -70,7 +70,9 @@ export default function Matrix({ entries, heading, label, id }) {
               <h3 id={titleId}>{selected.title}</h3>
               {selected.kicker && <p className="detail-dialog__kicker">{selected.kicker}</p>}
               <p>{selected.text}</p>
-              {selected.href && <ActionLink href={selected.href}>{selected.cta}</ActionLink>}
+              {selected.links?.length
+                ? selected.links.map(({ href, cta }) => <ActionLink key={href} href={href}>{cta}</ActionLink>)
+                : selected.href && <ActionLink href={selected.href}>{selected.cta}</ActionLink>}
             </div>
           </>
         )}

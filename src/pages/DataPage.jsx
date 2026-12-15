@@ -8,11 +8,11 @@ import { dataContent as content } from '../data/dataContent.js'
 
 const order = [4, 0, 2, 1, 3]
 const marks = ['rings', 'field', 'archive', 'measure', 'branch']
-const labels = ['My Little CIF', 'Thalora', 'Escolarize', 'Pesquisa HCor', 'COPSOQ II']
+const labels = ['My Little CIF', 'Thalora Diagnóstico', 'Escolarize', 'COPSOQ II — HCor', 'Automações HCor']
 const projects = order.map((index, position) => ({ ...content.projects[index], art: marks[position], short: labels[position] }))
 const portfolio = [...projects, {
-  title: 'Pesquisa e desenvolvimento', short: 'Como trabalho', type: 'Dados e saúde digital', art: 'cross',
-  text: 'Parto de um problema concreto, estruturo o fluxo de trabalho e escolho as ferramentas para a etapa seguinte.',
+  title: 'Do problema à solução.', short: 'Como trabalho', type: 'Metodologia · Pesquisa e desenvolvimento', art: 'cross',
+  text: 'Meu trabalho começa pela compreensão do problema, das pessoas e do contexto em que uma solução será utilizada. A partir dessa investigação, estruturo requisitos, dados e possibilidades tecnológicas, desenvolvendo soluções por meio de ciclos de modelagem, prototipagem, validação e implementação.',
 }]
 
 const journey = [
