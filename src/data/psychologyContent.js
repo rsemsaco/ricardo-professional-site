@@ -177,23 +177,36 @@ export const psychologyContent = {
   },
   research: {
     eyebrow: 'Psicologia + Ciência',
-    title: 'A clínica também conversa com a pesquisa.',
+    title: 'A ciência também faz parte do cuidado.',
+    intro: 'Minha trajetória na Universidade de São Paulo é atravessada pela pesquisa científica. Investigo o comportamento humano em diferentes contextos, da educação à saúde, buscando aproximar a produção de conhecimento das necessidades reais das pessoas.',
+    profileLinkLabel: 'Conheça minhas pesquisas e produções científicas',
+    portrait: {
+      alt: 'Ricardo Maggessi durante sua participação no SIICUSP, na Universidade de São Paulo.',
+      caption: 'Ricardo Maggessi durante o Simpósio Internacional de Iniciação Científica e Tecnológica da USP (SIICUSP).',
+    },
     items: [
       {
         title: 'Psicologia Escolar e Educacional',
-        text: 'Aproximadamente três anos de pesquisa acadêmica, com levantamento, sistematização e análise de produção científica.',
+        text: 'Pesquisa na Universidade de São Paulo voltada à compreensão das práticas psicológicas em contextos educacionais e às relações entre Psicologia, escola e educação.',
       },
       {
-        title: 'Riscos Psicossociais',
-        text: 'Pesquisa aplicada à saúde ocupacional, fatores psicossociais, indicadores institucionais e estratégias de prevenção e gestão.',
+        title: 'Ciência Aberta — Escolarize',
+        text: 'Participação na pesquisa e no desenvolvimento da Escolarize, uma plataforma científica dedicada à organização, ao acesso e à democratização do conhecimento em Psicologia Escolar e Educacional.',
+        links: [
+          { label: 'Conhecer o projeto Escolarize', href: 'https://lnkd.in/p/dAgpGFXB' },
+        ],
       },
       {
-        title: 'Psicologia, dados e tecnologia',
-        text: 'Produção e desenvolvimento na interface entre Psicologia, métodos quantitativos, automação e novas tecnologias.',
+        title: 'Riscos psicossociais',
+        text: 'Pesquisa e análise de fatores psicossociais relacionados ao trabalho, à saúde e ao bem-estar, com experiência na organização de dados e no estudo desses fatores em contextos institucionais.',
       },
       {
-        title: 'Psicologia Hospitalar e Saúde',
-        text: 'Experiência assistencial, pesquisa e inovação dentro de serviços de saúde e contextos de alta complexidade.',
+        title: 'Psicologia Hospitalar',
+        text: 'Investigação de processos assistenciais e possibilidades de aprimoramento do cuidado em saúde, articulando a experiência hospitalar, a pesquisa científica e a colaboração multiprofissional.',
+      },
+      {
+        title: 'Psicologia, Ciência e Tecnologia',
+        text: 'Produção interdisciplinar na interface entre comportamento humano, dados e inovação em saúde, buscando aproximar a ciência psicológica de novas ferramentas e possibilidades de investigação.',
       },
     ],
   },

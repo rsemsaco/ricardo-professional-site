@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import ActionLink from '../components/psychology/ActionLink.jsx'
 import { DisclosureList, Heading, Selection } from '../components/psychology/Editorial.jsx'
 import Hero, { PsychologyPortrait } from '../components/psychology/Hero.jsx'
@@ -9,6 +10,7 @@ import { siteConfig } from '../data/siteConfig.js'
 export default function PsychologyPage() {
   const { bookingEnabled, crp, bookingMessageKey, pendingNotice } = siteConfig.psychology
   const canBook = bookingEnabled && Boolean(crp)
+  const [researchPhotoUnavailable, setResearchPhotoUnavailable] = useState(false)
 
   return (
     <>
@@ -83,15 +85,43 @@ export default function PsychologyPage() {
         }))} />
       </section>
 
-      <section id="pesquisa" className="paper-section" tabIndex={-1}>
-        <div className="wrap editorial-section split-section">
-          <Heading label={content.research.eyebrow} title={content.research.title}>
-            Da Psicologia Escolar à inovação em serviços de saúde, a pesquisa atravessa minha atuação.
-          </Heading>
-          <DisclosureList items={[...content.research.items, {
-            title: 'Docência no HCor',
-            text: content.education.text,
-          }]} />
+      <section id="pesquisa" className="paper-section" aria-labelledby="research-heading" tabIndex={-1}>
+        <div className={`wrap editorial-section split-section research-layout${researchPhotoUnavailable ? ' research-layout--without-photo' : ''}`}>
+          {!researchPhotoUnavailable && (
+            <figure className="research-portrait">
+              <img
+                src={import.meta.env.BASE_URL + 'images/psychology/ricardo-siicusp.webp'}
+                alt={content.research.portrait.alt}
+                width={1086}
+                height={1448}
+                loading="lazy"
+                decoding="async"
+                onError={() => setResearchPhotoUnavailable(true)}
+              />
+              <figcaption>{content.research.portrait.caption}</figcaption>
+            </figure>
+          )}
+          <div className="research-copy">
+            <div className="research-introduction">
+              <Heading id="research-heading" label={content.research.eyebrow} title={content.research.title}>
+                {content.research.intro}
+              </Heading>
+              <a className="research-profile-link" href={siteConfig.contact.social.lattes} target="_blank" rel="noreferrer">
+                {content.research.profileLinkLabel} <Icon name="external" size={16} />
+              </a>
+            </div>
+            <DisclosureList items={content.research.items.map(({ title, text, links }) => ({
+              title,
+              text,
+              children: links?.length ? (
+                <ul className="research-evidence">
+                  {links.map(({ label, href }) => (
+                    <li key={href}><a href={href} target="_blank" rel="noreferrer">{label}</a></li>
+                  ))}
+                </ul>
+              ) : null,
+            }))} />
+          </div>
         </div>
       </section>
 

@@ -1,6 +1,70 @@
 :where(html[data-experience="psychology"]) .editorial-section { padding-block: var(--section); }
 :where(html[data-experience="psychology"]) .paper-section { background: #eaf0f8; }
 
+/* PSI-06: keep the existing editorial grid and natural portrait proportions. */
+:where(html[data-experience="psychology"]) #pesquisa .research-portrait {
+  min-inline-size: 0;
+  max-inline-size: 32rem;
+}
+
+:where(html[data-experience="psychology"]) #pesquisa .research-portrait img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: var(--radius-3xl);
+}
+
+:where(html[data-experience="psychology"]) #pesquisa .research-portrait figcaption {
+  margin-block-start: .75rem;
+  font-size: .875rem;
+  line-height: 1.45;
+  color: var(--color-soft-ink);
+}
+
+:where(html[data-experience="psychology"]) #pesquisa .research-copy {
+  min-inline-size: 0;
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: start;
+}
+
+:where(html[data-experience="psychology"]) #pesquisa .research-profile-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .4rem;
+  margin-block-start: 1rem;
+  color: var(--color-blue-ink);
+  text-underline-offset: .2em;
+  overflow-wrap: anywhere;
+}
+
+:where(html[data-experience="psychology"]) #pesquisa .research-profile-link svg { flex: none; }
+
+:where(html[data-experience="psychology"]) #pesquisa .research-evidence {
+  display: grid;
+  gap: .5rem;
+  margin-block-start: .875rem;
+  list-style: none;
+  font-size: .9375rem;
+}
+
+:where(html[data-experience="psychology"]) #pesquisa .research-evidence a {
+  color: var(--color-blue-ink);
+  text-underline-offset: .2em;
+  overflow-wrap: anywhere;
+}
+
+:where(html[data-experience="psychology"]) #pesquisa .research-layout--without-photo {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 43rem) {
+  :where(html[data-experience="psychology"]) #pesquisa .research-layout--without-photo .research-copy {
+    grid-template-columns: minmax(0, .73fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 5vw, 5rem);
+  }
+}
+
 :where(html[data-experience="psychology"]) .proof-band {
   background: var(--color-cream-paper);
   border-block-end: 1px solid var(--color-paper-divider);
