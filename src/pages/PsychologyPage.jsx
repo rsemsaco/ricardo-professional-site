@@ -16,8 +16,8 @@ export default function PsychologyPage() {
         mode="psychology"
         label="Psicologia · Psicoterapia Analítica Funcional"
         title={canBook ? content.hero.title : <>Psicologia que<br className="hero-desktop-break" /> acontece na relação.</>}
-        text="Minha trajetória conecta formação clínica supervisionada em FAP, experiência hospitalar, pesquisa e uma leitura contextual do comportamento humano."
-        primary={canBook ? { label: 'Agendar consulta', messageKey: bookingMessageKey } : content.hero.secondaryCta}
+        text="Compreender nossas emoções, comportamentos e relações também é compreender nossa história. Minha trajetória na Psicologia reúne formação clínica pela USP, experiência hospitalar e pesquisa científica, com um olhar atento à singularidade de cada pessoa."
+        primary={canBook ? { label: 'Agendar consulta', messageKey: bookingMessageKey } : { ...content.hero.secondaryCta, label: 'Conheça minha abordagem' }}
         secondary={canBook ? content.hero.secondaryCta : { label: 'Sobre os atendimentos', href: '#atendimentos' }}
       >
         <PsychologyPortrait />
