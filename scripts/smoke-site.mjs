@@ -74,7 +74,7 @@ async function verifyData(page) {
     await detail.locator('summary').click()
   }
   assert.equal(await page.locator('#formacao-complementar article').count(), 2)
-  assert.equal(await page.locator('#contato h2').innerText(), 'Vamos Construir.')
+  assert.equal(await page.locator('#contato .site-footer__body > div:first-child > h2').innerText(), 'Vamos Construir.')
   await checkWidth(page, 'Dados footer')
 }
 async function verifyPsychology(page) {
