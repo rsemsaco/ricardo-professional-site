@@ -23,11 +23,11 @@ export const siteConfig = {
       dataGeneral:
         'Olá, Ricardo! Conheci seu portfólio pelo site e gostaria de conversar sobre uma possibilidade de projeto envolvendo dados, inteligência artificial, tecnologia ou inovação.',
       consulting:
-        'Olá, Ricardo. Vi sua área de Consultoria & Gestão e gostaria de conversar sobre um processo ou operação do meu negócio.',
+        'Olá, Ricardo! Conheci seu trabalho em consultoria, estratégia e produtos digitais pelo site e gostaria de conversar sobre uma possível solução para minha organização.',
       research:
-        'Olá, Ricardo. Vi seu trabalho com análise de dados em pesquisa e gostaria de conversar sobre meu projeto.',
+        'Olá, Ricardo! Conheci seu trabalho em ciência de dados e pesquisa aplicada pelo site e gostaria de conversar sobre meu projeto de pesquisa.',
       automation:
-        'Olá, Ricardo. Tenho um processo que gostaria de automatizar e encontrei seu trabalho pelo site.',
+        'Olá, Ricardo! Conheci seu trabalho em inteligência artificial e automação pelo site e gostaria de conversar sobre uma aplicação ou processo da minha organização.',
       speaking:
         'Olá, Ricardo. Gostaria de conversar sobre um convite para palestra, curso ou workshop.',
       course:
