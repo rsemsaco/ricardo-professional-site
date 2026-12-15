@@ -21,7 +21,7 @@ export const siteConfig = {
       psychologyBooking:
         'Olá, Ricardo. Encontrei seu site e gostaria de conversar sobre a possibilidade de iniciar psicoterapia.',
       dataGeneral:
-        'Olá, Ricardo. Encontrei seu site e gostaria de conversar sobre um projeto de dados e negócios.',
+        'Olá, Ricardo! Conheci seu portfólio pelo site e gostaria de conversar sobre uma possibilidade de projeto envolvendo dados, inteligência artificial, tecnologia ou inovação.',
       consulting:
         'Olá, Ricardo. Vi sua área de Consultoria & Gestão e gostaria de conversar sobre um processo ou operação do meu negócio.',
       research:

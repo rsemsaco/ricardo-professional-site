@@ -4,7 +4,7 @@ export const dataContent = {
     title: 'Da informação dispersa à decisão.',
     description:
       'Eu transformo operações, processos e informações esparsas em metodologias estruturadas, automações e dados inteligentes capazes de apoiar decisões e tornar o trabalho mais funcional.',
-    primaryCta: { label: 'Quero estruturar meus dados', messageKey: 'dataGeneral' },
+    primaryCta: { label: 'Conversar sobre meu projeto', messageKey: 'dataGeneral' },
     secondaryCta: { label: 'Conhecer projetos', href: '#projetos' },
   },
   positioning: {

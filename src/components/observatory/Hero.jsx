@@ -3,7 +3,7 @@ import ParticleField from './ParticleField.jsx'
 import { Icon } from './Marks.jsx'
 
 const titles = {
-  data: { label: 'Dados · Negócios · Tecnologia', lines: ['Dados para', 'decisões reais.'], accent: 1, anchor: '#solucoes', action: 'Explorar as soluções' },
+  data: { label: 'Dados · Inteligência Artificial · Saúde Digital', lines: ['Dados para', 'decisões reais.'], accent: 1, anchor: '#solucoes', action: 'Explorar as soluções' },
   intro: { lines: ['Ricardo', 'Maggessi'], accent: 1 },
 }
 

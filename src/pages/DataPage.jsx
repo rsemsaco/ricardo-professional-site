@@ -50,7 +50,7 @@ export default function DataPage() {
   return (
     <>
       <Statement id="solucoes" label="Dados · Automação · Saúde digital" words={['Da análise', 'à', 'ação.']}>
-        <p>Estruturo informações, processos e automações para apoiar decisões em negócios, pesquisa e saúde.</p>
+        <p>Desenvolvo soluções que conectam ciência de dados, inteligência artificial e tecnologia a problemas reais de negócios, pesquisa e saúde.</p>
         <ActionLink messageKey={content.hero.primaryCta.messageKey}>{content.hero.primaryCta.label}</ActionLink>
       </Statement>
 
