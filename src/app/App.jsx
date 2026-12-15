@@ -23,14 +23,14 @@ function setMeta(selector, attribute, value) {
 function updateDocumentMeta(mode) {
   const isPsychology = mode === MODES.psychology
   const title = isPsychology
-    ? 'Ricardo Maggessi | Psicologia, Saúde e FAP'
+    ? 'Ricardo Maggessi — Psicologia, FAP e Ciência'
     : 'Ricardo Maggessi | Dados, Automação & Tecnologia'
   const description = isPsychology
-    ? 'Ricardo Maggessi — formação em Psicologia pela USP, FAP, experiência clínica supervisionada, Psicologia Hospitalar, pesquisa e saúde.'
+    ? 'Conheça a trajetória de Ricardo Maggessi na Psicologia pela USP, sua formação clínica em FAP, experiência hospitalar e pesquisa científica.'
     : 'Ricardo Maggessi — análise de dados e negócios, pesquisa, automações, saúde, tecnologia, IA aplicada e desenvolvimento de soluções.'
-  const canonical = `${window.location.origin}${getModePath(mode)}`
+  const canonical = new URL(isPsychology ? 'psicologia' : 'dados', siteConfig.deployment.githubPagesUrl).href
   const imagePath = isPsychology ? siteConfig.media.psychologyProfile : siteConfig.media.dataProfile
-  const socialImage = `${window.location.origin}${import.meta.env.BASE_URL}${imagePath.replace(/^\/+/, '')}`
+  const socialImage = new URL(imagePath, siteConfig.deployment.githubPagesUrl).href
 
   document.title = title
   setMeta('meta[name="description"]', 'content', description)
