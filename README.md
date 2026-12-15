@@ -86,3 +86,7 @@ O GitHub Actions executa o build em branches de trabalho, PRs e `main`.
 ## Publicação
 
 O site ainda **não está publicado**. Configuração final de GitHub Pages, domínio, SEO de lançamento, fotografias e auditoria visual final ficam para a Etapa 3.
+
+## Experimento 02
+
+A direção artística, a curadoria editorial e as instruções de revisão estão no [relatório do Design 02](docs/EXPERIMENTO-02.md).
