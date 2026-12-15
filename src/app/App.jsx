@@ -1,8 +1,9 @@
 import { useEffect, useLayoutEffect, useState } from 'react'
-import { flushSync } from 'react-dom'
 import PsychologyShell from '../components/psychology/SiteShell.jsx'
 import { ConsentProvider } from '../components/analytics/ConsentState.jsx'
-import { ANALYTICS_EVENTS, trackEvent } from '../analytics/ga4.js'
+import { useExperienceTransition } from '../motion/use-experience-transition.js'
+import { createParticleStage } from '../motion/particle-stage.js'
+import ExperienceBridge from '../motion/ExperienceBridge.jsx'
 import Hero from '../components/observatory/Hero.jsx'
 import SiteShell from '../components/layout/SiteShell.jsx'
 import DataPage from '../pages/DataPage.jsx'
@@ -47,10 +48,13 @@ function updateDocumentMeta(mode) {
 }
 
 export default function App() {
-  const [mode, setMode] = useState(() => getModeFromPath())
+  const [experience, setExperience] = useState(() => ({ mode: getModeFromPath(), animateEntry: false }))
+  const [stage] = useState(createParticleStage)
+  const { mode, animateEntry } = experience
   const [reducedMotion, setReducedMotion] = useState(prefersReducedMotion)
   const [motionPaused, setMotionPaused] = useState(false)
   const paused = motionPaused || reducedMotion
+  const { navigate, surface, layer, field } = useExperienceTransition({ mode, paused, stage, setExperience })
 
   useEffect(() => {
     if (!isKnownModePath()) {
@@ -60,12 +64,9 @@ export default function App() {
 
     const media = window.matchMedia('(prefers-reduced-motion: reduce)')
     const changeMotion = (event) => setReducedMotion(event.matches)
-    const handlePopState = () => setMode(getModeFromPath())
     media.addEventListener('change', changeMotion)
-    window.addEventListener('popstate', handlePopState)
     return () => {
       media.removeEventListener('change', changeMotion)
-      window.removeEventListener('popstate', handlePopState)
     }
   }, [])
 
@@ -76,23 +77,20 @@ export default function App() {
     if (anchor) document.getElementById(anchor)?.scrollIntoView({ behavior: 'instant' })
   }, [mode])
 
-  const navigateToMode = (nextMode) => {
-    trackEvent(ANALYTICS_EVENTS.modeSwitch, { mode_from: mode, mode_to: nextMode })
-    window.history.pushState(null, '', getModePath(nextMode))
-    flushSync(() => setMode(nextMode))
-    window.scrollTo({ top: 0, behavior: 'instant' })
-  }
-
   return (
     <ConsentProvider>
-      {mode === MODES.psychology ? (
-        <PsychologyShell mode={mode} onModeChange={navigateToMode}><PsychologyPage /></PsychologyShell>
-      ) : (
-        <SiteShell mode={mode} paused={paused} onModeChange={navigateToMode}>
-          <Hero mode={mode} paused={paused} reducedMotion={reducedMotion} onToggle={() => setMotionPaused((value) => !value)} />
-          <DataPage />
-        </SiteShell>
-      )}
+      <div className="experience-surface" ref={surface}>
+        {mode === MODES.psychology ? (
+          <PsychologyShell mode={mode} onModeChange={navigate}><PsychologyPage /></PsychologyShell>
+        ) : (
+          <SiteShell mode={mode} paused={paused} onModeChange={navigate}>
+            <Hero stage={stage} animateEntry={animateEntry} paused={paused} reducedMotion={reducedMotion}
+              onToggle={() => setMotionPaused((value) => !value)} />
+            <DataPage />
+          </SiteShell>
+        )}
+      </div>
+      <ExperienceBridge layer={layer} field={field} />
     </ConsentProvider>
   )
 }

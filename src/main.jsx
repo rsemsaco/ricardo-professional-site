@@ -15,6 +15,7 @@ import './styles/psychology/layout.css'
 import './styles/psychology/scenes.css'
 import './styles/psychology/editorial.css'
 import './styles/psychology/analytics.css'
+import './styles/transition.css'
 
 document.documentElement.dataset.experience = getModeFromPath()
 initializeAnalytics()

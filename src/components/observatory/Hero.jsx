@@ -3,26 +3,24 @@ import ParticleField from './ParticleField.jsx'
 import { Icon } from './Marks.jsx'
 
 const titles = {
-  psychology: { label: 'Psicologia · Ciência · Saúde', lines: ['Psicologia em', 'relação.'], accent: 1, anchor: '#abordagem', action: 'Explorar a abordagem' },
   data: { label: 'Dados · Negócios · Tecnologia', lines: ['Dados para', 'decisões reais.'], accent: 1, anchor: '#solucoes', action: 'Explorar as soluções' },
   intro: { lines: ['Ricardo', 'Maggessi'], accent: 1 },
 }
 
-export default function Hero({ mode, paused, reducedMotion, onToggle }) {
-  const [intro, setIntro] = useState(!paused)
-  const [initialMode] = useState(mode)
+export default function Hero({ stage, animateEntry, paused, reducedMotion, onToggle }) {
+  const [intro, setIntro] = useState(!paused && !animateEntry)
 
   useEffect(() => {
     const timer = setTimeout(() => setIntro(false), 1750)
     return () => clearTimeout(timer)
   }, [])
 
-  const active = intro && !paused && mode === initialMode ? 'intro' : mode
-  const selected = titles[mode]
+  const active = intro && !paused ? 'intro' : 'data'
+  const selected = titles.data
 
   return (
-    <section className="hero" aria-labelledby="hero-heading" data-mode={mode}>
-      <ParticleField mode={mode} paused={paused} />
+    <section className="hero" aria-labelledby="hero-heading" data-mode="data">
+      <ParticleField stage={stage} paused={paused} />
       <div className="hero__scope" aria-hidden="true">
         <i /><i /><i /><i />
       </div>
