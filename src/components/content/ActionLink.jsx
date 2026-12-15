@@ -1,3 +1,4 @@
+import { Icon } from '../observatory/Marks.jsx'
 import { getDefaultActionAnalytics, trackEvent } from '../../analytics/ga4.js'
 import { buildWhatsAppUrl } from '../../data/siteConfig.js'
 
@@ -45,7 +46,7 @@ export default function ActionLink({
       onClick={handleClick}
     >
       <span>{children}</span>
-      <span className="action-link__arrow" aria-hidden="true">↗</span>
+      <Icon type={isExternal ? 'external' : 'right'} size={15} />
     </a>
   )
 }
