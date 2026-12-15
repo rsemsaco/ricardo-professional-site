@@ -16,19 +16,19 @@ export const psychologyContent = {
         index: '01',
         title: 'Perceber',
         label: 'Awareness',
-        text: 'Reconhecer padrões, contextos, necessidades e formas de se relacionar que muitas vezes acontecem de modo automático.',
+        text: 'Reconhecer emoções, necessidades e padrões de comportamento que se manifestam nas relações e nas diferentes situações da vida.',
       },
       {
         index: '02',
         title: 'Experimentar',
         label: 'Courage',
-        text: 'Criar espaço para experimentar respostas mais coerentes com aquilo que importa: comunicar, aproximar-se, estabelecer limites e ocupar novas posições nas relações.',
+        text: 'Explorar novas formas de expressar sentimentos, estabelecer limites, comunicar necessidades e responder a situações difíceis.',
       },
       {
         index: '03',
         title: 'Construir vínculo',
         label: 'Love',
-        text: 'Utilizar uma relação terapêutica genuína, cuidadosa e clinicamente orientada como parte do próprio processo de mudança.',
+        text: 'Valorizar uma relação terapêutica genuína, acolhedora e respeitosa, que favoreça novas possibilidades de se relacionar consigo e com outras pessoas.',
       },
     ],
     phrases: [
@@ -77,10 +77,10 @@ export const psychologyContent = {
     eyebrow: 'Experiência clínica',
     title: 'Psicologia vivida na prática.',
     metrics: [
-      { value: '250+', label: 'atendimentos realizados em prática clínica e hospitalar' },
-      { value: '2 anos', label: 'de prática clínica supervisionada na USP' },
-      { value: 'USP', label: 'formação em Psicologia — Bacharelado e Licenciatura' },
-      { value: 'HCor', label: 'experiência em Psicologia Hospitalar e Saúde' },
+      { value: '250+', label: 'Atendimentos clínicos supervisionados em contexto hospitalar.' },
+      { value: '2 anos', label: 'De formação clínica supervisionada na USP.' },
+      { value: '3 anos', label: 'De experiência em pesquisa científica em Psicologia.' },
+      { value: 'USP', label: 'Trajetória acadêmica em Psicologia e Saúde Digital.' },
     ],
   },
   clinicalTopics: {
