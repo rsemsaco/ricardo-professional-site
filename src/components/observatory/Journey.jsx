@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import ActionLink from '../content/ActionLink.jsx'
 import { Diagram, Icon } from './Marks.jsx'
 import { SectionTitle } from './Editorial.jsx'
 
@@ -25,7 +26,7 @@ export default function Journey({ id, label, title, slides }) {
       <div
         className="journey__viewport"
         onPointerDown={(event) => {
-          if (event.pointerType === 'mouse') return
+          if (event.pointerType === 'mouse' || event.target.closest('a')) return
           start.current = { x: event.clientX, y: event.clientY }
         }}
         onPointerUp={(event) => {
@@ -41,7 +42,12 @@ export default function Journey({ id, label, title, slides }) {
           {slides.map((slide, index) => (
             <figure key={slide.title} className="journey__slide" data-active={index === current} aria-hidden={index !== current}>
               <div className="journey__frame framed"><SlideImage slide={slide} /></div>
-              <figcaption><p className="micro">{slide.label}</p><h3>{slide.title}</h3><p>{slide.text}</p></figcaption>
+              <figcaption>
+                <p className="micro">{slide.label}</p>
+                <h3>{slide.title}</h3>
+                <p>{slide.text}</p>
+                {index === current && slide.link && <ActionLink href={slide.link.href}>{slide.link.label}</ActionLink>}
+              </figcaption>
             </figure>
           ))}
         </div>

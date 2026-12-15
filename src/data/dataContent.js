@@ -46,14 +46,15 @@ export const dataContent = {
   },
   roles: [
     {
-      role: 'Tech Lead',
+      role: 'Tech Lead | Inteligência Artificial',
       organization: 'Thalora',
-      text: 'Liderança técnica de produto voltado a Riscos Psicossociais, com atuação em arquitetura, organização de dados, bancos vetoriais, IA, roadmap técnico e desenvolvimento de novas soluções.',
+      text: 'Liderança técnica na construção e evolução de produtos de inteligência artificial aplicados à gestão de riscos psicossociais. Atuação em descoberta de problemas, definição de requisitos, arquitetura de dados e produtos, ontologias, bases semânticas, bancos vetoriais, integração de modelos de linguagem e automação de processos.',
     },
     {
       role: 'Residente em Tecnologia e Saúde Digital',
       organization: 'USP · Samsung Ocean',
-      text: 'Formação prática voltada à inovação em saúde digital, integrando tecnologia, produto, dados e metodologias ágeis para o desenvolvimento de soluções aplicadas a problemas reais em saúde.',
+      text: 'Residência em Tecnologia e Saúde Digital pela Universidade de São Paulo e Samsung Ocean, voltada ao desenvolvimento de soluções tecnológicas para desafios reais em saúde. Formação interdisciplinar que integra inovação, metodologias de desenvolvimento de produtos, tecnologia e compreensão dos contextos assistenciais.',
+      link: { label: 'Minha aprovação na residência USP/Samsung Ocean', href: 'https://lnkd.in/p/dXP9TK8J' },
     },
     {
       role: 'Professor / Educador',
@@ -61,9 +62,10 @@ export const dataContent = {
       text: 'Curso de Gestão em Psicologia Hospitalar, com atuação no módulo de Inovação e Novas Tecnologias e experiência em atividades formativas em contexto hospitalar.',
     },
     {
-      role: 'Líder de Projeto & Desenvolvimento',
-      organization: 'Escolarize',
-      text: 'Estruturação de conhecimento científico, construção de banco de dados e mecanismos para tornar produção acadêmica dispersa mais organizada, pesquisável e acessível.',
+      role: 'Pesquisa científica e liderança de projeto',
+      organization: 'Escolarize · USP',
+      text: 'Trajetória de pesquisa em Psicologia Escolar e Educacional na Universidade de São Paulo, associada à liderança do projeto Escolarize. Atuação na estruturação de conhecimento científico, organização de bases de dados e desenvolvimento de soluções digitais orientadas à ciência aberta e à mobilização do conhecimento.',
+      link: { label: 'Conheça minha apresentação do projeto Escolarize', href: 'https://lnkd.in/p/dAgpGFXB' },
     },
   ],
   projects: [

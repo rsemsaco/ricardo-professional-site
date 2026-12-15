@@ -17,8 +17,8 @@ const portfolio = [...projects, {
 
 const journey = [
   { label: content.roles[0].role, title: content.roles[0].organization, text: content.roles[0].text, art: 'field' },
-  { label: content.roles[1].organization, title: content.roles[1].role, text: content.roles[1].text, portrait: 'data' },
-  { label: content.roles[3].role, title: content.roles[3].organization, text: content.roles[3].text, art: 'archive' },
+  { label: content.roles[1].organization, title: content.roles[1].role, text: content.roles[1].text, link: content.roles[1].link, portrait: 'data' },
+  { label: content.roles[3].role, title: content.roles[3].organization, text: content.roles[3].text, link: content.roles[3].link, art: 'archive' },
 ]
 
 function Cases() {
