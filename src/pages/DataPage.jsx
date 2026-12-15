@@ -33,7 +33,11 @@ function Cases() {
         <div aria-live="polite" aria-atomic="true">
           <figure key={item.name}>
             <blockquote>“{item.quote}”</blockquote>
-            <figcaption><strong>{item.name}</strong><p>{item.role}</p></figcaption>
+            <figcaption>
+              <strong>{item.name}</strong>
+              <p>{item.role}</p>
+              <p className="testimonials__project">Projeto: {item.project}</p>
+            </figcaption>
           </figure>
         </div>
         <div className="testimonials__controls">

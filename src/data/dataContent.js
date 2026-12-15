@@ -121,19 +121,19 @@ export const dataContent = {
       name: 'Raquel',
       role: 'Psicóloga · Núcleo Cantoar',
       quote: 'Ter um contato de psicólogo para psicólogo foi fundamental para me transmitir segurança no processo de automação do meu consultório. Foi além do suporte técnico: entenderam nosso negócio.',
-      project: 'Automação de rotina, estruturação de presença digital e organização de processos para ampliar autonomia operacional.',
+      project: 'Automação de rotinas, estruturação da presença digital e organização de processos do consultório.',
     },
     {
       name: 'Andreia Manicardi',
       role: 'Pesquisadora · USP',
       quote: 'Hoje, meu trabalho foi otimizado de um jeito que eu jamais imaginei. Ganhei motivação pra continuar e posso focar onde realmente importa: nos participantes e na escrita.',
-      project: 'Fluxo para organização de dados e redução do peso operacional da pesquisa.',
+      project: 'Organização de dados e automação de fluxos para reduzir o trabalho operacional da pesquisa.',
     },
     {
       name: 'Renato Batista',
       role: 'Pesquisador · USP',
       quote: 'Com a captação inteligente, economizei semanas de trabalho. O que levaria meses foi resolvido em poucos dias.',
-      project: 'Busca inteligente para acelerar a coleta de milhares de documentos específicos na Plataforma Lattes.',
+      project: 'Busca inteligente para acelerar a coleta de documentos científicos na Plataforma Lattes.',
     },
   ],
   skills: [

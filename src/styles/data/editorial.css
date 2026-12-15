@@ -323,6 +323,7 @@
 
 :where(html[data-experience="data"]) .testimonials figcaption { margin-block-start: 1rem; }
 :where(html[data-experience="data"]) .testimonials figcaption strong { font-weight: 400; }
+:where(html[data-experience="data"]) .testimonials__project { margin-block-start: .75rem; font-size: .9375rem; }
 :where(html[data-experience="data"]) .testimonials__controls { gap: .8rem; margin-block-start: 1rem; }
 
 @media (min-width: 39rem) {
