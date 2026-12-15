@@ -13,8 +13,12 @@ export function getBasePath() {
   return onGithubPages ? '/ricardo-professional-site/' : '/'
 }
 
+function normalizePath(pathname) {
+  return pathname.replace(/\/index\.html$/, '').replace(/\/+$/, '')
+}
+
 export function getModeFromPath(pathname = window.location.pathname) {
-  if (pathname.endsWith('/dados')) return MODES.data
+  if (normalizePath(pathname).endsWith('/dados')) return MODES.data
   return MODES.psychology
 }
 
@@ -23,5 +27,6 @@ export function getModePath(mode) {
 }
 
 export function isKnownModePath(pathname = window.location.pathname) {
-  return pathname.endsWith('/psicologia') || pathname.endsWith('/dados')
+  const path = normalizePath(pathname)
+  return path.endsWith('/psicologia') || path.endsWith('/dados')
 }
