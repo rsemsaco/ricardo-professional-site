@@ -164,8 +164,9 @@ export const psychologyContent = {
         value: '10+',
         text: 'Experiência em atividades de ensino e pesquisa em Psicologia Escolar e Educacional, além da docência em módulos de Inovação Digital e Inteligência Artificial aplicada à Psicologia Hospitalar no curso de Gestão Hospitalar do HCor.',
         links: [
-          { label: 'Conhecer o projeto Escolarize', href: 'https://drive.google.com/file/d/1gKoMEO-qz2s7OHPJLKIdhm40hAlJYme7/view?usp=sharing' },
-          { label: 'Consultar Currículo Lattes', href: 'https://lattes.cnpq.br/6877318559561924' },
+          { label: 'Conhecer o projeto Escolarize', href: 'https://lnkd.in/p/dAgpGFXB' },
+          { label: 'Ver publicação — Aula de Inovação em Psicologia Hospitalar', href: 'https://lnkd.in/p/dTEVXgJf' },
+          { label: 'LinkedIn profissional', href: 'https://www.linkedin.com/in/ricardo-maggessi-coelho-dos-santos-9196b9245' },
         ],
       },
       {
