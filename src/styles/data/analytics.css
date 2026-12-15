@@ -1,4 +1,4 @@
-.analytics > button {
+:where(html[data-experience="data"]) .analytics > button {
   min-block-size: 44px;
   padding: 0;
   border: 0;
@@ -6,7 +6,7 @@
   background: transparent;
 }
 
-.analytics__panel {
+:where(html[data-experience="data"]) .analytics__panel {
   position: fixed;
   z-index: 10;
   inset: auto max(.85rem, env(safe-area-inset-right)) max(.85rem, env(safe-area-inset-bottom)) auto;
@@ -20,21 +20,21 @@
   padding: .95rem;
 }
 
-.analytics__panel h2 {
+:where(html[data-experience="data"]) .analytics__panel h2 {
   font-size: var(--text-heading-sm);
   text-wrap: initial;
 }
 
-.analytics__panel p {
+:where(html[data-experience="data"]) .analytics__panel p {
   margin-block-start: .65rem;
   color: var(--color-muted);
   font-size: .875rem;
   line-height: 1.4;
 }
 
-.analytics__panel p.micro { font-size: var(--text-caption); }
+:where(html[data-experience="data"]) .analytics__panel p.micro { font-size: var(--text-caption); }
 
-.analytics__actions {
+:where(html[data-experience="data"]) .analytics__actions {
   display: flex;
   flex-wrap: wrap;
   gap: .5rem;

@@ -1,4 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
+import { flushSync } from 'react-dom'
+import PsychologyShell from '../components/psychology/SiteShell.jsx'
+import { ConsentProvider } from '../components/analytics/ConsentState.jsx'
+import { ANALYTICS_EVENTS, trackEvent } from '../analytics/ga4.js'
 import Hero from '../components/observatory/Hero.jsx'
 import SiteShell from '../components/layout/SiteShell.jsx'
 import DataPage from '../pages/DataPage.jsx'
@@ -29,7 +33,7 @@ function updateDocumentMeta(mode) {
 
   document.title = title
   setMeta('meta[name="description"]', 'content', description)
-  setMeta('meta[name="theme-color"]', 'content', '#000000')
+  setMeta('meta[name="theme-color"]', 'content', isPsychology ? '#BC2823' : '#000000')
   setMeta('meta[property="og:title"]', 'content', title)
   setMeta('meta[property="og:description"]', 'content', description)
   setMeta('meta[property="og:url"]', 'content', canonical)
@@ -65,22 +69,30 @@ export default function App() {
     }
   }, [])
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    document.documentElement.dataset.experience = mode
     updateDocumentMeta(mode)
     const anchor = window.location.hash.slice(1)
     if (anchor) document.getElementById(anchor)?.scrollIntoView({ behavior: 'instant' })
   }, [mode])
 
   const navigateToMode = (nextMode) => {
+    trackEvent(ANALYTICS_EVENTS.modeSwitch, { mode_from: mode, mode_to: nextMode })
     window.history.pushState(null, '', getModePath(nextMode))
-    setMode(nextMode)
+    flushSync(() => setMode(nextMode))
     window.scrollTo({ top: 0, behavior: 'instant' })
   }
 
   return (
-    <SiteShell mode={mode} paused={paused} onModeChange={navigateToMode}>
-      <Hero mode={mode} paused={paused} reducedMotion={reducedMotion} onToggle={() => setMotionPaused((value) => !value)} />
-      {mode === MODES.psychology ? <PsychologyPage /> : <DataPage />}
-    </SiteShell>
+    <ConsentProvider>
+      {mode === MODES.psychology ? (
+        <PsychologyShell mode={mode} onModeChange={navigateToMode}><PsychologyPage /></PsychologyShell>
+      ) : (
+        <SiteShell mode={mode} paused={paused} onModeChange={navigateToMode}>
+          <Hero mode={mode} paused={paused} reducedMotion={reducedMotion} onToggle={() => setMotionPaused((value) => !value)} />
+          <DataPage />
+        </SiteShell>
+      )}
+    </ConsentProvider>
   )
 }

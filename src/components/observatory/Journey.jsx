@@ -3,7 +3,6 @@ import { Diagram, Icon } from './Marks.jsx'
 import { SectionTitle } from './Editorial.jsx'
 
 const portraits = {
-  psychology: ['images/psychology/ricardo-psychology-observatorio.webp', 'Retrato profissional de Ricardo Maggessi', 950, 950],
   data: ['images/data/ricardo-data-observatorio.webp', 'Ricardo Maggessi com um microfone em evento profissional', 940, 1175],
 }
 

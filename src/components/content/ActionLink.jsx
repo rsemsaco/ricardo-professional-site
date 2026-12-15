@@ -10,6 +10,7 @@ export default function ActionLink({
   disabled = false,
   ariaLabel,
   analytics,
+  icon,
 }) {
   const resolvedHref = messageKey ? buildWhatsAppUrl(messageKey) : href
   const isExternal = Boolean(messageKey || resolvedHref?.startsWith('http'))
@@ -46,7 +47,7 @@ export default function ActionLink({
       onClick={handleClick}
     >
       <span>{children}</span>
-      <Icon type={isExternal ? 'external' : 'right'} size={15} />
+      {icon ?? <Icon type={isExternal ? 'external' : 'right'} size={15} />}
     </a>
   )
 }

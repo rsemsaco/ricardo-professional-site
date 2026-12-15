@@ -1,37 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
-import {
-  getAnalyticsConsent,
-  openAnalyticsPreferences,
-  setAnalyticsConsent,
-} from '../../analytics/ga4.js'
+import { openAnalyticsPreferences } from '../../analytics/ga4.js'
+import { useConsentControls } from './ConsentState.jsx'
 
 export default function AnalyticsConsent() {
-  const [choice, setChoice] = useState(getAnalyticsConsent)
-  const [open, setOpen] = useState(() => getAnalyticsConsent() === null)
-  const title = useRef(null)
-  const trigger = useRef(null)
-  const reviewing = useRef(false)
-
-  useEffect(() => {
-    const show = () => {
-      reviewing.current = true
-      setOpen(true)
-    }
-    window.addEventListener('rm:analytics-preferences', show)
-    return () => window.removeEventListener('rm:analytics-preferences', show)
-  }, [])
-
-  useEffect(() => {
-    if (!reviewing.current) return
-    const control = open ? title : trigger
-    control.current?.focus({ preventScroll: true })
-  }, [open])
-
-  const choose = (value) => {
-    setAnalyticsConsent(value)
-    setChoice(value)
-    setOpen(false)
-  }
+  const { choice, open, setOpen, choose, heading, trigger } = useConsentControls()
 
   return (
     <div className="analytics">
@@ -40,7 +11,7 @@ export default function AnalyticsConsent() {
       )}
       <aside className="analytics__panel framed" hidden={!open} aria-labelledby="analytics-title"
         onKeyDown={(event) => { if (event.key === 'Escape' && choice) setOpen(false) }}>
-        <h2 id="analytics-title" ref={title} tabIndex={-1}>Métricas do site</h2>
+        <h2 id="analytics-title" ref={heading} tabIndex={-1}>Métricas do site</h2>
         <p>O Google Analytics ajuda a entender quais conteúdos são mais úteis. Nome, telefone, e-mail e mensagens do WhatsApp ficam fora das métricas.</p>
         <div className="analytics__actions">
           <button className="action-link action-link--quiet" type="button" onClick={() => choose('denied')}>Não permitir</button>

@@ -1,18 +1,10 @@
-import ActionLink from '../components/content/ActionLink.jsx'
-import { Accordion, SectionTitle, Statement } from '../components/observatory/Editorial.jsx'
-import Journey from '../components/observatory/Journey.jsx'
-import Matrix from '../components/observatory/Matrix.jsx'
+import ActionLink from '../components/psychology/ActionLink.jsx'
+import { DisclosureList, Heading, Selection } from '../components/psychology/Editorial.jsx'
+import Hero, { PsychologyPortrait } from '../components/psychology/Hero.jsx'
+import Icon from '../components/psychology/Icon.jsx'
+import LineArt from '../components/psychology/LineArt.jsx'
 import { psychologyContent as content } from '../data/psychologyContent.js'
 import { siteConfig } from '../data/siteConfig.js'
-
-const hospitalArt = ['branch', 'measure', 'rings', 'field', 'cross', 'archive']
-const areas = content.hospital.areas.map((area, index) => ({ ...area, art: hospitalArt[index], type: 'Psicologia Hospitalar · HCor' }))
-
-const journey = [
-  { label: 'Clínica supervisionada', title: 'Psicoterapia Analítica Funcional', text: content.formation.cards[0].text, art: 'rings' },
-  { label: 'Psicologia · USP', title: 'Ricardo Maggessi', text: 'Formação em Psicologia — Bacharelado e Licenciatura — com prática clínica supervisionada em FAP, pesquisa e experiência no HCor.', portrait: 'psychology' },
-  { label: 'Saúde · HCor', title: 'Psicologia Hospitalar', text: 'Experiência assistencial em diferentes unidades de cuidado e atuação docente no módulo de Inovação e Novas Tecnologias.', art: 'measure' },
-]
 
 export default function PsychologyPage() {
   const { bookingEnabled, crp, bookingMessageKey, pendingNotice } = siteConfig.psychology
@@ -20,37 +12,90 @@ export default function PsychologyPage() {
 
   return (
     <>
-      <Statement id="abordagem" label="Psicoterapia Analítica Funcional" words={['A clínica', 'acontece', 'na relação.']}>
-        <p>O que aparece nas nossas relações também pode aparecer em terapia. Na FAP, perceber esses padrões abre espaço para experimentar outras formas de responder.</p>
-      </Statement>
+      <Hero
+        mode="psychology"
+        label="Psicologia · Psicoterapia Analítica Funcional"
+        title={canBook ? content.hero.title : <>Psicologia que<br className="hero-desktop-break" /> acontece na relação.</>}
+        text="Minha trajetória conecta formação clínica supervisionada em FAP, experiência hospitalar, pesquisa e uma leitura contextual do comportamento humano."
+        primary={canBook ? { label: 'Agendar consulta', messageKey: bookingMessageKey } : content.hero.secondaryCta}
+        secondary={canBook ? content.hero.secondaryCta : { label: 'Sobre os atendimentos', href: '#atendimentos' }}
+      >
+        <PsychologyPortrait />
+      </Hero>
 
-      <Matrix
-        id="experiencia"
-        label="Hospital do Coração · HCor"
-        heading={<>Psicologia <span className="accent">vivida</span> na prática.</>}
-        entries={areas}
-      />
-
-      <Journey id="formacao" label="Formação e prática" title={<>Uma trajetória em <span className="accent">Psicologia</span></>} slides={journey} />
-
-      <div className="wrap metric-strip" aria-label="Experiência em números">
-        {content.experience.metrics.slice(0, 2).map(({ value, label }) => (
-          <div key={value}><strong>{value}</strong><span>{label}</span></div>
-        ))}
-      </div>
-
-      <section id="pesquisa" className="wrap editorial-grid" tabIndex={-1}>
-        <SectionTitle label="Pesquisa e abordagem">Da relação ao <span className="accent">contexto.</span></SectionTitle>
-        <Accordion entries={[...content.fap.principles, ...content.research.items, { title: 'Docência no HCor', text: content.education.text }]} />
+      <section className="proof-band" aria-label="Experiência em números">
+        <dl className="wrap proof-band__items">
+          {content.experience.metrics.map(({ value, label }) => (
+            <div key={value}><dt>{label}</dt><dd>{value}</dd></div>
+          ))}
+        </dl>
       </section>
 
-      <section id="atendimentos" className="wrap notice framed" tabIndex={-1}>
-        <SectionTitle label={canBook ? `Atendimento · CRP ${crp}` : 'Atendimento · Pré-lançamento'}>
-          {canBook ? 'Psicoterapia' : 'Psicoterapia em breve'}
-        </SectionTitle>
-        <div>
-          <p>{canBook ? content.finalCta.text : pendingNotice}</p>
-          {canBook && <ActionLink messageKey={bookingMessageKey}>Agendar consulta</ActionLink>}
+      <section className="wrap editorial-section" id="abordagem" tabIndex={-1}>
+        <div className="room red-field">
+          <Heading label="Minha abordagem" title="Comportamento. Contexto. Relação.">
+            Na FAP, padrões das relações cotidianas podem aparecer na relação terapêutica. Percebê-los abre espaço para experimentar novas respostas.
+          </Heading>
+          <Selection items={content.fap.principles} label="Princípios da abordagem" className="room-selection" numbered>
+            {(item, index) => (
+              <div className="practice-scene">
+                <LineArt kind="relation" className={`practice-scene__art practice-scene__art--${index}`} />
+                <div className="practice-note">
+                  <p className="eyebrow">{item.label}</p>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </div>
+              </div>
+            )}
+          </Selection>
+        </div>
+      </section>
+
+      <section id="experiencia" className="wrap editorial-section split-section" tabIndex={-1}>
+        <Heading label={content.hospital.eyebrow} title="Psicologia dentro do hospital.">
+          No HCor, acompanhei pessoas e famílias em diferentes momentos do adoecimento, em diálogo com equipes multiprofissionais.
+        </Heading>
+        <DisclosureList items={content.hospital.areas} />
+      </section>
+
+      <div className="wrap">
+        <figure className="statement">
+          <Icon name="waves" size={38} />
+          <blockquote>O que acontece nas nossas relações muitas vezes também aparece dentro da terapia.</blockquote>
+          <LineArt kind="relation" className="statement__art" />
+        </figure>
+      </div>
+
+      <section id="formacao" className="wrap editorial-section split-section" tabIndex={-1}>
+        <Heading label={content.formation.eyebrow} title="Universidade de São Paulo">
+          Bacharelado e Licenciatura em Psicologia, com formação clínica supervisionada em FAP.
+        </Heading>
+        <DisclosureList items={content.formation.cards.map((item) => ({ title: item.title, text: item.text }))} />
+      </section>
+
+      <section id="pesquisa" className="paper-section" tabIndex={-1}>
+        <div className="wrap editorial-section split-section">
+          <Heading label={content.research.eyebrow} title={content.research.title}>
+            Da Psicologia Escolar à inovação em serviços de saúde, a pesquisa atravessa minha atuação.
+          </Heading>
+          <DisclosureList items={[...content.research.items, {
+            title: 'Docência no HCor',
+            text: content.education.text,
+          }]} />
+        </div>
+      </section>
+
+      <section id="atendimentos" className="wrap editorial-section" tabIndex={-1}>
+        <div className="closing-panel">
+          {canBook ? (
+            <>
+              <Heading label={`Psicoterapia · CRP ${crp}`} title={content.finalCta.title}>{content.finalCta.text}</Heading>
+              <ActionLink messageKey={bookingMessageKey}>Agendar consulta</ActionLink>
+              <DisclosureList items={content.modalities.items} />
+            </>
+          ) : (
+            <Heading label="Área clínica · pré-lançamento" title="Psicoterapia em breve">{pendingNotice}</Heading>
+          )}
         </div>
       </section>
     </>
