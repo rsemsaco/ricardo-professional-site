@@ -85,7 +85,14 @@ export default function DataPage() {
           ...content.courses.map((course) => ({
             title: course.title,
             text: course.subtitle,
-            children: <ActionLink href={course.href} messageKey={course.messageKey}>{course.cta}</ActionLink>,
+            children: (
+              <div className="course-details">
+                {course.launch && <p className="micro">{course.type}</p>}
+                <p>{course.text}</p>
+                {course.launch && <p className="micro">Lançamento: {course.launch}.</p>}
+                <ActionLink href={course.href} messageKey={course.messageKey}>{course.cta}</ActionLink>
+              </div>
+            ),
           })),
           {
             title: 'Palestras e workshops',

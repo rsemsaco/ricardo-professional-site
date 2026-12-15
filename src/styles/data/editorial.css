@@ -306,6 +306,7 @@
 :where(html[data-experience="data"]) .accordion details[open] .action-link svg { transform: none; }
 :where(html[data-experience="data"]) .accordion__body { padding: 0 .25rem .95rem; color: var(--color-muted); }
 :where(html[data-experience="data"]) .accordion__body .action-link { margin-block-start: .8rem; }
+:where(html[data-experience="data"]) #cursos .course-details > p { margin-block-start: .65rem; }
 
 :where(html[data-experience="data"]) .notice {
   padding: clamp(1.3rem, 4.4vw, 3.5rem);

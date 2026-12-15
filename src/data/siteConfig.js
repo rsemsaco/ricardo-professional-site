@@ -29,9 +29,9 @@ export const siteConfig = {
       automation:
         'Olá, Ricardo! Conheci seu trabalho em inteligência artificial e automação pelo site e gostaria de conversar sobre uma aplicação ou processo da minha organização.',
       speaking:
-        'Olá, Ricardo. Gostaria de conversar sobre um convite para palestra, curso ou workshop.',
+        'Olá, Ricardo! Gostaria de conversar sobre um convite para palestra, curso ou workshop.',
       course:
-        'Olá, Ricardo. Gostaria de saber quando o curso PsIcologiA será lançado.',
+        'Olá, Ricardo! Conheci a proposta do curso PsicologIA pelo seu site e gostaria de receber mais informações sobre o lançamento.',
     },
     social: {
       instagram: 'https://www.instagram.com/maggessiricardo/',
