@@ -94,7 +94,7 @@
   font-weight: 500;
 }
 
-:where(html[data-experience="psychology"]) .experience-switch a[aria-current="page"] { color: var(--color-dark-red); }
+:where(html[data-experience="psychology"]) .experience-switch a[aria-current="page"] { color: var(--color-blue-ink); }
 :where(html[data-experience="psychology"]) .experience-switch a[aria-current="page"]:focus-visible { outline-color: currentColor; outline-offset: -4px; }
 :where(html[data-experience="psychology"]) .site-header[data-scrolled="true"] .experience-switch a[aria-current="page"] { color: var(--color-white); }
 

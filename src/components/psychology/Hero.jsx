@@ -27,7 +27,7 @@ export function PsychologyPortrait() {
 
 export default function Hero({ mode, label, title, text, primary, secondary, children }) {
   return (
-    <section className={`hero hero--${mode} red-field`} aria-labelledby="hero-title">
+    <section className={`hero hero--${mode} blue-field`} aria-labelledby="hero-title">
       <div className="wrap hero__composition">
         <div className="hero__copy">
           <p className="eyebrow hero__eyebrow">{label}</p>

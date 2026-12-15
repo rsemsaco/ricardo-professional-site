@@ -29,7 +29,7 @@
 :where(html[data-experience="psychology"]) .hero__description {
   max-inline-size: 42ch;
   margin-block-start: 1.125rem;
-  color: var(--color-cream-ink);
+  color: var(--color-blue-white);
   font-size: clamp(1.0625rem, .99rem + .32vw, 1.25rem);
   line-height: 1.45;
 }
@@ -52,7 +52,7 @@
   padding: .625rem clamp(.75rem, 2vw, 1.25rem);
   border: 1px solid transparent;
   border-radius: var(--radius-xl);
-  background: var(--color-signal-red);
+  background: var(--color-blue-action);
   color: var(--color-white);
   font-size: var(--text-nav);
   font-weight: 600;
@@ -62,9 +62,9 @@
 }
 
 :where(html[data-experience="psychology"]) .action-link:focus-visible { outline-color: var(--color-ink); }
-:where(html[data-experience="psychology"]) .red-field .action-link:focus-visible { outline-color: var(--color-white); }
-:where(html[data-experience="psychology"]) .red-field .action-link--primary { background: var(--color-white); color: var(--color-dark-red); }
-:where(html[data-experience="psychology"]) .red-field .action-link--secondary { background: transparent; color: var(--color-white); border-color: #fff9; }
+:where(html[data-experience="psychology"]) .blue-field .action-link:focus-visible { outline-color: var(--color-white); }
+:where(html[data-experience="psychology"]) .blue-field .action-link--primary { background: var(--color-white); color: var(--color-blue-ink); }
+:where(html[data-experience="psychology"]) .blue-field .action-link--secondary { background: transparent; color: var(--color-white); border-color: #fff9; }
 
 :where(html[data-experience="psychology"]) .line-art { inline-size: 100%; block-size: auto; }
 :where(html[data-experience="psychology"]) .line-art__paths path { vector-effect: non-scaling-stroke; }
@@ -84,7 +84,7 @@
   inset: 2% -.05rem 7% 4%;
   border: 1px solid #fff6;
   border-radius: var(--radius-3xl);
-  background: #df7266;
+  background: #7398d7;
   transform: rotate(4deg);
   content: '';
 }
@@ -96,7 +96,7 @@
   border: 1px solid #fff9;
   border-radius: var(--radius-full);
   color: var(--color-ink);
-  background: #faf9f1ed;
+  background: #f3f6faed;
   font-size: .875rem;
   font-weight: 500;
 }
@@ -106,7 +106,7 @@
   z-index: -1;
   inset: -22% auto auto -24%;
   inline-size: 136%;
-  color: #73221b;
+  color: #173a70;
   opacity: .65;
   transform: rotate(-17deg);
 }
@@ -118,7 +118,7 @@
   inline-size: 100%;
   aspect-ratio: 1.16;
   border-radius: var(--radius-3xl);
-  background: var(--color-blush);
+  background: var(--color-blue-soft);
   box-shadow: var(--shadow-xl-3);
 }
 
@@ -149,13 +149,13 @@
   border: 1px solid #fff4;
   border-radius: var(--radius-2xl);
   color: var(--color-white);
-  background: #642520ee;
+  background: #173a70ee;
   box-shadow: var(--shadow-xl-4);
 }
 
 :where(html[data-experience="psychology"]) .portrait-note strong, :where(html[data-experience="psychology"]) .portrait-note small { display: block; }
 :where(html[data-experience="psychology"]) .portrait-note strong { font: 500 1rem/1.3 var(--font-display); }
-:where(html[data-experience="psychology"]) .portrait-note small { font-size: .875rem; color: var(--color-cream-ink); }
+:where(html[data-experience="psychology"]) .portrait-note small { font-size: .875rem; color: var(--color-blue-white); }
 
 :where(html[data-experience="psychology"]) .portrait-note__symbol {
   display: grid;
@@ -163,8 +163,8 @@
   inline-size: 38px;
   block-size: 38px;
   border-radius: 50%;
-  color: var(--color-dark-red);
-  background: var(--color-blush);
+  color: var(--color-blue-ink);
+  background: var(--color-blue-soft);
 }
 
 :where(html[data-experience="psychology"]) .data-diagram {
@@ -181,7 +181,7 @@
   inset: .7rem 0 2.55rem .12rem;
   border: 1px solid #fff6;
   border-radius: var(--radius-3xl);
-  background: #de655b;
+  background: #779edb;
   transform: rotate(3deg);
 }
 
@@ -195,7 +195,7 @@
   border: 1px solid #fff5;
   border-radius: var(--radius-3xl);
   color: var(--color-white);
-  background: radial-gradient(ellipse at 70% 0, #995249, #65241f 77%);
+  background: radial-gradient(ellipse at 70% 0, #406fb6, #1b3e74 77%);
   box-shadow: var(--shadow-xl-3);
 }
 
@@ -209,7 +209,7 @@
   font-size: .875rem;
 }
 
-:where(html[data-experience="psychology"]) .diagram-title svg { color: #ffd0bf; }
+:where(html[data-experience="psychology"]) .diagram-title svg { color: #cedffd; }
 
 :where(html[data-experience="psychology"]) .diagram-map {
   position: relative;
@@ -224,7 +224,7 @@
   inset: 0;
   inline-size: 100%;
   block-size: 100%;
-  color: #f7a99b;
+  color: #b7d5ff;
 }
 
 :where(html[data-experience="psychology"]) .diagram-inputs {
@@ -249,7 +249,7 @@
 :where(html[data-experience="psychology"]) .diagram-steps::before {
   position: absolute;
   inset: 0 auto 0 50%;
-  border-inline-start: 1px dashed #f7a99b;
+  border-inline-start: 1px dashed #b7d5ff;
   z-index: -1;
   content: '';
 }
@@ -259,7 +259,7 @@
   padding: .38rem .65rem;
   border: 1px solid #fff5;
   border-radius: var(--radius-full);
-  background: #763530;
+  background: #345d96;
   color: var(--color-white);
   font: 500 clamp(.875rem, .72rem + .49vw, 1.15rem)/1.25 var(--font-display);
 }
@@ -270,13 +270,13 @@
   gap: .36rem;
   border-color: transparent;
   color: var(--color-ink);
-  background: var(--color-blush);
+  background: var(--color-blue-soft);
   transform: translateX(.5rem);
 }
 
 :where(html[data-experience="psychology"]) .diagram-caption {
   margin: .85rem .375rem 0;
-  color: var(--color-cream-ink);
+  color: var(--color-blue-white);
   text-align: end;
   font-size: .875rem;
 }
@@ -303,9 +303,9 @@
 
 @media (hover: hover) {
   :where(html[data-experience="psychology"]) .action-link:not(:disabled):hover { transform: translateY(-2px); box-shadow: var(--shadow-subtle); }
-  :where(html[data-experience="psychology"]) .action-link--primary:hover { background: var(--color-baba-red); }
-  :where(html[data-experience="psychology"]) .red-field .action-link--primary:hover { background: var(--color-blush); }
-  :where(html[data-experience="psychology"]) .red-field .action-link--secondary:hover { background: #70261f55; }
+  :where(html[data-experience="psychology"]) .action-link--primary:hover { background: var(--color-psychology-blue); }
+  :where(html[data-experience="psychology"]) .blue-field .action-link--primary:hover { background: var(--color-blue-soft); }
+  :where(html[data-experience="psychology"]) .blue-field .action-link--secondary:hover { background: #173a7055; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

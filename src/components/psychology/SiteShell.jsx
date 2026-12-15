@@ -57,7 +57,7 @@ export default function SiteShell({ children, mode, onModeChange }) {
         </div>
       </header>
       <main id="conteudo-principal" tabIndex={-1}>{children}</main>
-      <footer className="site-footer red-field">
+      <footer className="site-footer blue-field">
         <div className="wrap site-footer__grid">
           <div>
             <a className="wordmark" href="#conteudo-principal">Ricardo <span>Maggessi</span></a>

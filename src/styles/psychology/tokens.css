@@ -15,20 +15,20 @@
 }
 
 :root:where([data-experience="psychology"]) {
-  --color-baba-red: #bc2823;
-  --gradient-baba-red: radial-gradient(140% 120% at 15% 0%, #d0302a 0%, #bc2823 60%);
-  --color-signal-red: #ea1111;
-  --color-red-light: #cc5c56;
-  --color-cream-paper: #faf9f1;
+  --color-psychology-blue: #2855a6;
+  --gradient-psychology-blue: radial-gradient(140% 120% at 15% 0%, #386ac2 0%, #2855a6 60%);
+  --color-blue-action: #275bb6;
+  --color-blue-light: #7596cf;
+  --color-cream-paper: #f3f6fa;
   --color-white: #fff;
   --color-ink: #2a1d18;
   --color-soft-ink: #3e312c;
   --color-warm-gray: #645953;
-  --color-paper-divider: #ede7e2;
-  --color-blush: #f8e2db;
-  --color-wine: #72231f;
-  --color-dark-red: #a62420;
-  --color-cream-ink: #fff2ea;
+  --color-paper-divider: #e3ebf4;
+  --color-blue-soft: #dde9f7;
+  --color-blue-deep: #173a70;
+  --color-blue-ink: #214682;
+  --color-blue-white: #eff5ff;
 
   --font-display: Geist, Arial, sans-serif;
   --font-body: 'Atkinson Hyperlegible Next', Arial, sans-serif;
@@ -59,9 +59,9 @@
   --radius-3xl: 32px;
   --radius-full: 9999px;
   --shadow-subtle: 0 1px 3px #0000001a, 0 1px 2px -1px #0000001a;
-  --shadow-xl: 0 12px 30px #2a1d1829;
-  --shadow-xl-3: 0 32px 64px -16px #3d001773;
-  --shadow-xl-4: 0 18px 40px -18px #3d001773;
+  --shadow-xl: 0 12px 30px #142e4f29;
+  --shadow-xl-3: 0 32px 64px -16px #102c5a73;
+  --shadow-xl-4: 0 18px 40px -18px #102c5a73;
 
   --width: 80.5rem;
   --gutter: clamp(1rem, 4.1vw, 4.5rem);

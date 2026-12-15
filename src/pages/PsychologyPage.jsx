@@ -32,7 +32,7 @@ export default function PsychologyPage() {
       </section>
 
       <section className="wrap editorial-section" id="abordagem" tabIndex={-1}>
-        <div className="room red-field">
+        <div className="room blue-field">
           <Heading label="Minha abordagem" title="Comportamento. Contexto. Relação.">
             Na FAP, padrões das relações cotidianas podem aparecer na relação terapêutica. Percebê-los abre espaço para experimentar novas respostas.
           </Heading>

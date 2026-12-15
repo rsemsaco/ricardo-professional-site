@@ -33,7 +33,7 @@ function updateDocumentMeta(mode) {
 
   document.title = title
   setMeta('meta[name="description"]', 'content', description)
-  setMeta('meta[name="theme-color"]', 'content', isPsychology ? '#BC2823' : '#000000')
+  setMeta('meta[name="theme-color"]', 'content', isPsychology ? '#2855A6' : '#000000')
   setMeta('meta[property="og:title"]', 'content', title)
   setMeta('meta[property="og:description"]', 'content', description)
   setMeta('meta[property="og:url"]', 'content', canonical)
