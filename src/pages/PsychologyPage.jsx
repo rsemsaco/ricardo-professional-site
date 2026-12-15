@@ -67,10 +67,20 @@ export default function PsychologyPage() {
       </div>
 
       <section id="formacao" className="wrap editorial-section split-section" tabIndex={-1}>
-        <Heading label={content.formation.eyebrow} title="Universidade de São Paulo">
-          Bacharelado e Licenciatura em Psicologia, com formação clínica supervisionada em FAP.
+        <Heading label={content.formation.eyebrow} title={content.formation.title}>
+          {content.formation.intro}
         </Heading>
-        <DisclosureList items={content.formation.cards.map((item) => ({ title: item.title, text: item.text }))} />
+        <DisclosureList items={content.formation.cards.map(({ title, text, links }) => ({
+          title,
+          text,
+          children: links?.length ? (
+            <ul className="formation-evidence">
+              {links.map(({ label, href }) => (
+                <li key={href}><a href={href} target="_blank" rel="noreferrer">{label}</a></li>
+              ))}
+            </ul>
+          ) : null,
+        }))} />
       </section>
 
       <section id="pesquisa" className="paper-section" tabIndex={-1}>

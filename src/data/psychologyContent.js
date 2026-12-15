@@ -142,24 +142,35 @@ export const psychologyContent = {
   },
   formation: {
     eyebrow: 'Formação',
-    title: 'Universidade de São Paulo.',
+    title: 'Universidade de São Paulo',
     intro:
-      'Formação em Psicologia — Bacharelado e Licenciatura — articulando clínica, Psicologia Hospitalar, pesquisa, avaliação, saúde mental, educação, dados e tecnologia.',
+      'Minha trajetória acadêmica na USP reúne formação em Psicologia, prática clínica supervisionada em Psicoterapia Analítica Funcional (FAP), pesquisa científica e formação complementar em Tecnologia e Saúde Digital.',
     cards: [
       {
         title: 'Clínica supervisionada',
         value: '≈ 2 anos',
-        text: 'Prática clínica supervisionada na USP, com desenvolvimento de atendimentos na vertente da Psicoterapia Analítica Funcional (FAP).',
+        text: 'Formação prática na USP, fundamentada na Psicoterapia Analítica Funcional (FAP), envolvendo acompanhamento clínico supervisionado, análise funcional do comportamento, formulação de casos e reflexão sobre a relação terapêutica.',
       },
       {
         title: 'Psicologia Hospitalar',
         value: 'HCor',
-        text: 'Experiência assistencial integrada a equipes multiprofissionais, avaliação psicológica e contato com diferentes unidades de cuidado.',
+        text: 'Experiência de estágio no Hospital do Coração (HCor), entre 2025 e 2026, com mais de 250 atendimentos supervisionados em diferentes contextos assistenciais e participação em equipes multiprofissionais.',
+        links: [
+          { label: 'Ver pôster — Tecnologia Aplicada no HCor', href: 'https://drive.google.com/file/d/1kUFtGtKf1N2g-nKDfZ66HJkFjAPmtst5/view' },
+        ],
       },
       {
-        title: 'Educação',
+        title: 'Educação e docência',
         value: '10+',
-        text: 'Treinamentos, seminários e atividades formativas, além de atuação docente em contexto hospitalar.',
+        text: 'Experiência em atividades de ensino e pesquisa em Psicologia Escolar e Educacional, além da docência em módulos de Inovação Digital e Inteligência Artificial aplicada à Psicologia Hospitalar no curso de Gestão Hospitalar do HCor.',
+        links: [
+          { label: 'Conhecer o projeto Escolarize', href: 'https://drive.google.com/file/d/1gKoMEO-qz2s7OHPJLKIdhm40hAlJYme7/view?usp=sharing' },
+          { label: 'Consultar Currículo Lattes', href: 'https://lattes.cnpq.br/6877318559561924' },
+        ],
+      },
+      {
+        title: 'Saúde Digital',
+        text: 'Residência em Tecnologia e Saúde Digital pela USP/Samsung Ocean, ampliando minha compreensão das relações entre saúde, ciência, tecnologia e cuidado.',
       },
     ],
   },

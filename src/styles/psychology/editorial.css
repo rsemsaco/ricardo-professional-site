@@ -220,6 +220,20 @@
 
 :where(html[data-experience="psychology"]) .disclosures__answer .action-link { margin-block-start: .875rem; }
 
+:where(html[data-experience="psychology"]) #formacao .formation-evidence {
+  display: grid;
+  gap: .5rem;
+  margin-block-start: .875rem;
+  list-style: none;
+  font-size: .9375rem;
+}
+
+:where(html[data-experience="psychology"]) #formacao .formation-evidence a {
+  color: var(--color-blue-ink);
+  text-underline-offset: .2em;
+  overflow-wrap: anywhere;
+}
+
 :where(html[data-experience="psychology"]) .statement, :where(html[data-experience="psychology"]) .closing-panel {
   position: relative;
   isolation: isolate;
