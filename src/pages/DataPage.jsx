@@ -50,6 +50,47 @@ function Cases() {
   )
 }
 
+function Credentials() {
+  const { title, intro, items } = content.credentials
+
+  return (
+    <section id="formacao-complementar" className="credentials" aria-labelledby="credentials-title" tabIndex={-1}>
+      <div className="credentials__heading">
+        <h3 id="credentials-title">{title}</h3>
+        <p>{intro}</p>
+      </div>
+      <div className="credentials__grid">
+        {items.map((item, index) => (
+          <article className="credential-card framed" key={item.title}>
+            <div className="credential-card__header">
+              <p className="micro">{item.type}</p>
+              <span className="micro" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            </div>
+            <div className="credential-card__identity">
+              <h4>{item.title}</h4>
+              <p>{item.organization}</p>
+            </div>
+            <p className="credential-card__description">{item.text}</p>
+            <dl className="credential-card__facts">
+              <div>
+                <dt className="micro">Situação</dt>
+                <dd className="credential-card__status">{item.status}</dd>
+              </div>
+              {item.workload && (
+                <div><dt className="micro">Carga horária</dt><dd>{item.workload}</dd></div>
+              )}
+              {item.completion && (
+                <div><dt className="micro">Conclusão</dt><dd>{item.completion}</dd></div>
+              )}
+            </dl>
+            {item.link && <ActionLink href={item.link.href}>{item.link.label}</ActionLink>}
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 export default function DataPage() {
   return (
     <>
@@ -100,6 +141,7 @@ export default function DataPage() {
             children: <ActionLink messageKey={content.speaking.messageKey}>{content.speaking.cta}</ActionLink>,
           },
         ]} />
+        <Credentials />
       </section>
     </>
   )

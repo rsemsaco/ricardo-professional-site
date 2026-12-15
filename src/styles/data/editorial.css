@@ -308,6 +308,129 @@
 :where(html[data-experience="data"]) .accordion__body .action-link { margin-block-start: .8rem; }
 :where(html[data-experience="data"]) #cursos .course-details > p { margin-block-start: .65rem; }
 
+/* DAT-08: compact editorial credentials, scoped to the existing courses section. */
+:where(html[data-experience="data"]) #cursos .credentials {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  min-inline-size: 0;
+  padding-block-start: clamp(1.5rem, 3vw, 2.75rem);
+  border-block-start: 1px solid var(--line);
+}
+
+:where(html[data-experience="data"]) #cursos .credentials__heading {
+  display: grid;
+  align-items: start;
+  gap: 1rem;
+}
+
+:where(html[data-experience="data"]) #cursos .credentials__heading h3 {
+  font-size: clamp(1.65rem, 1.25rem + 1.3vw, 2.65rem);
+  line-height: 1.12;
+  max-inline-size: 25ch;
+  text-wrap: balance;
+}
+
+:where(html[data-experience="data"]) #cursos .credentials__heading p {
+  color: var(--color-muted);
+  max-inline-size: 65ch;
+}
+
+:where(html[data-experience="data"]) #cursos .credentials__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 1.75rem);
+}
+
+:where(html[data-experience="data"]) #cursos .credential-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.1rem;
+  min-inline-size: 0;
+  padding: clamp(1.1rem, 3vw, 2.25rem);
+  background: var(--color-carbon);
+}
+
+:where(html[data-experience="data"]) #cursos .credential-card__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .8rem;
+  inline-size: 100%;
+  color: var(--color-muted);
+  border-block-end: 1px solid var(--line);
+  padding-block-end: .85rem;
+}
+
+:where(html[data-experience="data"]) #cursos .credential-card__header > span { flex: none; }
+
+:where(html[data-experience="data"]) #cursos .credential-card__identity {
+  display: grid;
+  gap: .45rem;
+  min-inline-size: 0;
+}
+
+:where(html[data-experience="data"]) #cursos .credential-card h4 {
+  margin: 0;
+  font: 400 clamp(1.3rem, 1.05rem + .85vw, 2rem)/1.18 var(--font-display);
+  letter-spacing: var(--tracking-display);
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+:where(html[data-experience="data"]) #cursos .credential-card__identity p { color: var(--color-ice-white); }
+:where(html[data-experience="data"]) #cursos .credential-card__description { color: var(--color-muted); }
+
+:where(html[data-experience="data"]) #cursos .credential-card__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .85rem 1.5rem;
+  inline-size: 100%;
+  margin-block-start: auto;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--line);
+}
+
+:where(html[data-experience="data"]) #cursos .credential-card__facts > div {
+  display: grid;
+  gap: .3rem;
+  min-inline-size: 0;
+}
+
+:where(html[data-experience="data"]) #cursos .credential-card__facts dt { color: var(--color-muted); }
+:where(html[data-experience="data"]) #cursos .credential-card__facts dd { font-size: .9375rem; }
+
+:where(html[data-experience="data"]) #cursos .credential-card__status {
+  display: flex;
+  align-items: baseline;
+  gap: .5rem;
+}
+
+:where(html[data-experience="data"]) #cursos .credential-card__status::before {
+  content: '';
+  flex: none;
+  inline-size: 6px;
+  block-size: 6px;
+  background: var(--color-electric-cobalt);
+}
+
+:where(html[data-experience="data"]) #cursos .credential-card .action-link > span {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 52rem) {
+  :where(html[data-experience="data"]) #cursos .credentials__heading {
+    grid-template-columns: minmax(0, .83fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 5.1vw, 5rem);
+  }
+
+  :where(html[data-experience="data"]) #cursos .credentials__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 :where(html[data-experience="data"]) .notice {
   padding: clamp(1.3rem, 4.4vw, 3.5rem);
   background: var(--color-carbon);

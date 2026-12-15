@@ -185,6 +185,29 @@ export const dataContent = {
     cta: 'Conversar sobre uma palestra ou capacitação.',
     messageKey: 'speaking',
   },
+  credentials: {
+    title: 'Formação complementar e certificações.',
+    intro: 'Formação complementar contínua na interface entre inteligência artificial, tecnologia e sistemas de saúde, incluindo residência em Tecnologia e Saúde Digital pela USP/Samsung Ocean e capacitação pela Enap em aplicações, ética, regulação e avaliação de inteligência artificial em saúde.',
+    items: [
+      {
+        type: 'Formação complementar',
+        title: 'Residência em Tecnologia e Saúde Digital',
+        organization: 'USP / Samsung Ocean',
+        status: 'Em andamento',
+        text: 'Formação interdisciplinar voltada ao desenvolvimento de soluções tecnológicas, inovação e produtos digitais aplicados a desafios reais em saúde.',
+        link: { label: 'Conheça minha aprovação na residência', href: 'https://lnkd.in/p/dXP9TK8J' },
+      },
+      {
+        type: 'Capacitação concluída',
+        title: 'IA e o futuro dos sistemas de saúde',
+        organization: 'Enap / Escola Virtual.Gov',
+        status: 'Concluído',
+        workload: '5h',
+        completion: 'Dezembro de 2026',
+        text: 'Aplicações, ética, regulação e avaliação da inteligência artificial em saúde.',
+      },
+    ],
+  },
   finalCta: {
     eyebrow: 'Dados & Negócios',
     title: 'Seu negócio já produz dados. A pergunta é se eles estão ajudando você a decidir.',
