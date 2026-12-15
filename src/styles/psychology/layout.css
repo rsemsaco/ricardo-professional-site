@@ -1,0 +1,209 @@
+:where(html[data-experience="psychology"]) .skip-link {
+  position: fixed;
+  inset: 0.5rem auto auto 0.5rem;
+  z-index: 30;
+  padding: .75rem 1rem;
+  border-radius: var(--radius-xl);
+  background: var(--color-ink);
+  color: var(--color-white);
+}
+
+:where(html[data-experience="psychology"]) .skip-link:not(:focus) { clip-path: inset(50%); }
+
+:where(html[data-experience="psychology"]) .header-marker {
+  position: absolute;
+  inset: min(34vh, 19rem) auto auto 0;
+  inline-size: 1px;
+  block-size: 1px;
+}
+
+:where(html[data-experience="psychology"]) .site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 5;
+  min-block-size: var(--header-height);
+  margin-block-end: calc(-1 * var(--header-height));
+  color: var(--color-white);
+  border-block-end: 1px solid #fff3;
+  transition: color var(--control-motion), background-color var(--control-motion), border-color var(--control-motion);
+}
+
+:where(html[data-experience="psychology"]) .site-header[data-scrolled="true"] {
+  color: var(--color-ink);
+  background: var(--color-cream-paper);
+  border-color: var(--color-paper-divider);
+}
+
+:where(html[data-experience="psychology"]) .site-header__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: clamp(.375rem, 1.7vw, 1.5rem);
+  min-block-size: calc(var(--header-height) - 1px);
+}
+
+:where(html[data-experience="psychology"]) .wordmark {
+  inline-size: fit-content;
+  color: inherit;
+  text-decoration: none;
+  font: 600 clamp(.95rem, .83rem + .64vw, 1.45rem)/1.03 var(--font-display);
+  letter-spacing: -.045em;
+}
+
+:where(html[data-experience="psychology"]) .wordmark span { font-weight: 500; }
+:where(html[data-experience="psychology"]) .site-header .wordmark {
+  display: flex;
+  align-items: center;
+  gap: clamp(.35rem, 1vw, .65rem);
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 44px;
+}
+
+:where(html[data-experience="psychology"]) .site-header .wordmark__name {
+  display: grid;
+  min-inline-size: 0;
+  font-weight: 600;
+}
+
+:where(html[data-experience="psychology"]) .site-header .rm-monogram {
+  flex: none;
+  inline-size: clamp(1.65rem, 3vw, 2.65rem);
+  block-size: auto;
+}
+
+:where(html[data-experience="psychology"]) .site-header[data-scrolled="true"] .rm-monogram {
+  filter: brightness(0);
+}
+
+:where(html[data-experience="psychology"]) .section-nav { display: none; }
+
+:where(html[data-experience="psychology"]) .experience-switch {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(3.9rem, 1fr));
+  align-items: stretch;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-xl);
+}
+
+:where(html[data-experience="psychology"]) .experience-switch::before {
+  position: absolute;
+  z-index: -1;
+  inset-block: 2px;
+  inset-inline-start: 2px;
+  inline-size: calc(50% - 3px);
+  border-radius: calc(var(--radius-xl) - 3px);
+  background: var(--color-white);
+  transition: transform 440ms var(--ease), background-color var(--control-motion);
+  content: '';
+}
+
+:where(html[data-experience="psychology"]) .experience-switch[data-mode="data"]::before { transform: translateX(calc(100% + 2px)); }
+:where(html[data-experience="psychology"]) .site-header[data-scrolled="true"] .experience-switch::before { background: var(--color-ink); }
+
+:where(html[data-experience="psychology"]) .experience-switch a {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  min-block-size: 44px;
+  padding-inline: clamp(.2rem, .8vw, .75rem);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  font-size: var(--text-nav);
+  font-weight: 500;
+}
+
+:where(html[data-experience="psychology"]) .experience-switch a[aria-current="page"] { color: var(--color-blue-ink); }
+:where(html[data-experience="psychology"]) .experience-switch a[aria-current="page"]:focus-visible { outline-color: currentColor; outline-offset: -4px; }
+:where(html[data-experience="psychology"]) .site-header[data-scrolled="true"] .experience-switch a[aria-current="page"] { color: var(--color-white); }
+
+:where(html[data-experience="psychology"]) .mobile-menu summary {
+  display: grid;
+  place-items: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-xl);
+  list-style: none;
+}
+
+:where(html[data-experience="psychology"]) .mobile-menu summary::-webkit-details-marker { display: none; }
+
+:where(html[data-experience="psychology"]) .mobile-menu nav {
+  position: absolute;
+  inset: 100% var(--gutter) auto auto;
+  display: grid;
+  inline-size: min(17rem, calc(100% - var(--gutter) * 2));
+  padding: .35rem .875rem;
+  border-radius: var(--radius-2xl);
+  color: var(--color-ink);
+  background: var(--color-cream-paper);
+  box-shadow: var(--shadow-xl);
+}
+
+:where(html[data-experience="psychology"]) .mobile-menu:not([open]) nav { display: none; }
+
+:where(html[data-experience="psychology"]) .mobile-menu a {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding-inline: .375rem;
+  text-decoration: none;
+}
+
+:where(html[data-experience="psychology"]) .mobile-menu a + a { border-block-start: 1px solid var(--color-paper-divider); }
+
+:where(html[data-experience="psychology"]) .site-footer__grid {
+  display: grid;
+  gap: 1.5rem 2rem;
+  padding-block: clamp(2.25rem, 5vw, 4.25rem);
+}
+
+:where(html[data-experience="psychology"]) .site-footer__grid p { margin-block-start: .5rem; }
+:where(html[data-experience="psychology"]) .site-footer nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+
+:where(html[data-experience="psychology"]) .site-footer nav a, :where(html[data-experience="psychology"]) .metrics > button {
+  display: inline-flex;
+  align-items: center;
+  gap: .375rem;
+  min-block-size: 44px;
+  text-decoration: none;
+}
+
+@media (min-width: 44rem) {
+  :where(html[data-experience="psychology"]) .site-header .wordmark__name { display: flex; gap: .23em; align-items: center; }
+  :where(html[data-experience="psychology"]) .site-footer__grid { grid-template-columns: 1fr auto auto; align-items: start; }
+}
+
+@media (min-width: 64rem) {
+  :where(html[data-experience="psychology"]) .site-header__inner { grid-template-columns: minmax(0, 1fr) auto auto; gap: clamp(1.75rem, 4vw, 4rem); }
+
+  :where(html[data-experience="psychology"]) .section-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: end;
+    gap: 0 clamp(1rem, 2vw, 1.75rem);
+  }
+
+  :where(html[data-experience="psychology"]) .section-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    font-size: var(--text-nav);
+    text-decoration: none;
+  }
+
+  :where(html[data-experience="psychology"]) .mobile-menu { display: none; }
+}
+
+@media (hover: hover) {
+  :where(html[data-experience="psychology"]) :is(.section-nav, .mobile-menu, .site-footer) a:hover, :where(html[data-experience="psychology"]) .metrics > button:hover { text-decoration: underline; text-underline-offset: .35em; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(html[data-experience="psychology"]) .site-header { view-transition-name: rm-header; }
+}

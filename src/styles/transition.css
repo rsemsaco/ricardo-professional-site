@@ -1,0 +1,56 @@
+.experience-bridge {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  overflow: clip;
+  isolation: isolate;
+  touch-action: none;
+}
+
+.experience-bridge[hidden] { display: none; }
+
+.experience-bridge > div,
+.experience-bridge__fallback {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.experience-bridge__dark {
+  background: #000;
+  opacity: var(--bridge-dark, 0);
+}
+
+.experience-bridge__blue {
+  background: #173a70;
+  opacity: var(--bridge-blue, 0);
+}
+
+.experience-bridge__field canvas {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.experience-bridge__fallback { display: none; }
+
+.experience-bridge[data-fallback] .experience-bridge__fallback {
+  display: block;
+  opacity: var(--bridge-wires, 0);
+  fill: none;
+  stroke: #bddaff;
+  stroke-width: 1.3;
+}
+
+.experience-bridge__fallback path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--bridge-trace, 0));
+}
+
+.experience-surface[data-bridge="departing"] :is(.hero__copy, .psychology-portrait, .hero__center, .hero__controls) {
+  opacity: calc(1 - var(--departure, 0) * .82);
+  translate: 0 calc(-1 * var(--departure, 0) * 16px);
+}
+
+.experience-surface[data-bridge="arriving"] .particle-field { background: #03050a; }

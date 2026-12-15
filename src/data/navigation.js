@@ -1,8 +1,8 @@
 export const navigationByMode = {
   psychology: [
     { label: 'Abordagem', href: '#abordagem' },
-    { label: 'Atendimentos', href: '#atendimentos' },
-    { label: 'Experiência', href: '#experiencia' },
+    { label: 'Psicoterapia', href: '#atendimentos' },
+    { label: 'Temas clínicos', href: '#experiencia' },
     { label: 'Formação', href: '#formacao' },
     { label: 'Pesquisa', href: '#pesquisa' },
   ],
@@ -10,7 +10,7 @@ export const navigationByMode = {
     { label: 'Soluções', href: '#solucoes' },
     { label: 'Projetos', href: '#projetos' },
     { label: 'Cases', href: '#cases' },
-    { label: 'Skills', href: '#skills' },
-    { label: 'Cursos', href: '#cursos' },
+    { label: 'Competências', href: '#skills' },
+    { label: 'Formação', href: '#cursos' },
   ],
 }

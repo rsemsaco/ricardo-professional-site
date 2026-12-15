@@ -1,3 +1,4 @@
+import { Icon } from '../observatory/Marks.jsx'
 import { getDefaultActionAnalytics, trackEvent } from '../../analytics/ga4.js'
 import { buildWhatsAppUrl } from '../../data/siteConfig.js'
 
@@ -9,6 +10,7 @@ export default function ActionLink({
   disabled = false,
   ariaLabel,
   analytics,
+  icon,
 }) {
   const resolvedHref = messageKey ? buildWhatsAppUrl(messageKey) : href
   const isExternal = Boolean(messageKey || resolvedHref?.startsWith('http'))
@@ -45,7 +47,7 @@ export default function ActionLink({
       onClick={handleClick}
     >
       <span>{children}</span>
-      <span className="action-link__arrow" aria-hidden="true">↗</span>
+      {icon ?? <Icon type={isExternal ? 'external' : 'right'} size={15} />}
     </a>
   )
 }

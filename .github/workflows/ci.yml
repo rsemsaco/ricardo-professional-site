@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -25,5 +25,16 @@ jobs:
       - name: Install dependencies
         run: npm install --ignore-scripts
 
+      - name: Report dependency advisories
+        run: npm audit --audit-level=high
+
       - name: Build production bundle
         run: npm run build
+
+      - name: Install browser for release smoke checks
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium
+
+      - name: Verify routes and interactions at three viewport sizes
+        run: node scripts/smoke-site.mjs

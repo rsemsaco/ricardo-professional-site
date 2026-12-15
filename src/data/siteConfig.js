@@ -12,7 +12,7 @@ export const siteConfig = {
     bookingEnabled: false,
     bookingMessageKey: 'psychologyBooking',
     pendingNotice:
-      'A área de atendimento profissional está em pré-lançamento e será ativada após atualização e validação das informações profissionais.',
+      'Minha formação profissional em Psicologia pela Universidade de São Paulo está em andamento. As informações desta página têm caráter acadêmico e educativo. Não ofereço atendimentos psicológicos independentes neste momento.',
   },
   contact: {
     whatsapp: '5511914067030',
@@ -21,17 +21,17 @@ export const siteConfig = {
       psychologyBooking:
         'Olá, Ricardo. Encontrei seu site e gostaria de conversar sobre a possibilidade de iniciar psicoterapia.',
       dataGeneral:
-        'Olá, Ricardo. Encontrei seu site e gostaria de conversar sobre um projeto de dados e negócios.',
+        'Olá, Ricardo! Conheci seu portfólio pelo site e gostaria de conversar sobre uma possibilidade de projeto envolvendo dados, inteligência artificial, tecnologia ou inovação.',
       consulting:
-        'Olá, Ricardo. Vi sua área de Consultoria & Gestão e gostaria de conversar sobre um processo ou operação do meu negócio.',
+        'Olá, Ricardo! Conheci seu trabalho em consultoria, estratégia e produtos digitais pelo site e gostaria de conversar sobre uma possível solução para minha organização.',
       research:
-        'Olá, Ricardo. Vi seu trabalho com análise de dados em pesquisa e gostaria de conversar sobre meu projeto.',
+        'Olá, Ricardo! Conheci seu trabalho em ciência de dados e pesquisa aplicada pelo site e gostaria de conversar sobre meu projeto de pesquisa.',
       automation:
-        'Olá, Ricardo. Tenho um processo que gostaria de automatizar e encontrei seu trabalho pelo site.',
+        'Olá, Ricardo! Conheci seu trabalho em inteligência artificial e automação pelo site e gostaria de conversar sobre uma aplicação ou processo da minha organização.',
       speaking:
-        'Olá, Ricardo. Gostaria de conversar sobre um convite para palestra, curso ou workshop.',
+        'Olá, Ricardo! Gostaria de conversar sobre um convite para palestra, curso ou workshop.',
       course:
-        'Olá, Ricardo. Gostaria de saber quando o curso PsIcologiA será lançado.',
+        'Olá, Ricardo! Conheci a proposta do curso PsicologIA pelo seu site e gostaria de receber mais informações sobre o lançamento.',
     },
     social: {
       instagram: 'https://www.instagram.com/maggessiricardo/',
@@ -41,7 +41,7 @@ export const siteConfig = {
     },
   },
   media: {
-    psychologyProfile: 'ricardo-psychology.jpg',
+    psychologyProfile: 'images/psychology/ricardo-profile.webp',
     dataProfile: 'ricardo-data.jpg',
   },
   deployment: {

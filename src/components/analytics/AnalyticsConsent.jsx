@@ -1,52 +1,24 @@
-import { useEffect, useState } from 'react'
-import {
-  getAnalyticsConsent,
-  openAnalyticsPreferences,
-  setAnalyticsConsent,
-} from '../../analytics/ga4.js'
+import { openAnalyticsPreferences } from '../../analytics/ga4.js'
+import { useConsentControls } from './ConsentState.jsx'
 
 export default function AnalyticsConsent() {
-  const [choice, setChoice] = useState(() => getAnalyticsConsent())
-  const [open, setOpen] = useState(() => getAnalyticsConsent() === null)
-
-  useEffect(() => {
-    const handlePreferences = () => setOpen(true)
-    window.addEventListener('rm:analytics-preferences', handlePreferences)
-    return () => window.removeEventListener('rm:analytics-preferences', handlePreferences)
-  }, [])
-
-  const choose = (value) => {
-    setAnalyticsConsent(value)
-    setChoice(value)
-    setOpen(false)
-  }
-
-  if (!open) {
-    return (
-      <button
-        type="button"
-        className="analytics-preferences-link"
-        onClick={openAnalyticsPreferences}
-        aria-label="Revisar preferência de métricas"
-      >
-        Métricas
-      </button>
-    )
-  }
+  const { choice, open, setOpen, choose, heading, trigger } = useConsentControls()
 
   return (
-    <aside className="analytics-consent" aria-label="Preferências de métricas">
-      <div>
-        <strong>Métricas do site</strong>
-        <p>
-          Posso usar o Google Analytics para entender quais áreas e conteúdos são mais úteis. Não envio nome, telefone, e-mail ou texto das mensagens do WhatsApp.
-        </p>
-      </div>
-      <div className="analytics-consent__actions">
-        <button type="button" onClick={() => choose('denied')}>Não permitir</button>
-        <button type="button" className="analytics-consent__accept" onClick={() => choose('granted')}>Permitir métricas</button>
-      </div>
-      {choice ? <span className="analytics-consent__current">Preferência atual: {choice === 'granted' ? 'permitido' : 'não permitido'}</span> : null}
-    </aside>
+    <div className="analytics">
+      {!open && (
+        <button className="micro" ref={trigger} type="button" onClick={openAnalyticsPreferences}>Preferências de métricas</button>
+      )}
+      <aside className="analytics__panel framed" hidden={!open} aria-labelledby="analytics-title"
+        onKeyDown={(event) => { if (event.key === 'Escape' && choice) setOpen(false) }}>
+        <h2 id="analytics-title" ref={heading} tabIndex={-1}>Métricas do site</h2>
+        <p>O Google Analytics ajuda a entender quais conteúdos são mais úteis. Nome, telefone, e-mail e mensagens do WhatsApp ficam fora das métricas.</p>
+        <div className="analytics__actions">
+          <button className="action-link action-link--quiet" type="button" onClick={() => choose('denied')}>Não permitir</button>
+          <button className="action-link" type="button" onClick={() => choose('granted')}>Permitir métricas</button>
+        </div>
+        {choice && <p className="micro">Preferência atual · {choice === 'granted' ? 'Permitido' : 'Não permitido'}</p>}
+      </aside>
+    </div>
   )
 }

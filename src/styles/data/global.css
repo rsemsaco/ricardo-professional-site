@@ -1,0 +1,118 @@
+:where(html[data-experience="data"]) * { box-sizing: border-box; }
+
+html:where([data-experience="data"]) {
+  color-scheme: dark;
+  scroll-padding-block-start: calc(var(--header-height) + 1rem);
+}
+
+:where(html[data-experience="data"]) body {
+  margin: 0;
+  background: var(--color-void-black);
+  color: var(--color-ice-white);
+  font: 400 var(--text-body)/1.55 var(--font-display);
+  -webkit-font-smoothing: antialiased;
+}
+
+:where(html[data-experience="data"]) :where(h1, h2, h3, p, figure, blockquote, dl, dd) { margin: 0; }
+
+:where(html[data-experience="data"]) :where(h1, h2, h3) {
+  font-weight: 400;
+  letter-spacing: var(--tracking-display);
+}
+
+:where(html[data-experience="data"]) h2 { font-size: var(--text-heading); line-height: 1.06; }
+:where(html[data-experience="data"]) h3 { font-size: var(--text-heading-sm); line-height: 1.24; }
+:where(html[data-experience="data"]) p, :where(html[data-experience="data"]) h2, :where(html[data-experience="data"]) h3, :where(html[data-experience="data"]) li, :where(html[data-experience="data"]) summary, :where(html[data-experience="data"]) blockquote { overflow-wrap: break-word; }
+
+:where(html[data-experience="data"]) a { color: inherit; }
+:where(html[data-experience="data"]) button { color: inherit; font: inherit; }
+:where(html[data-experience="data"]) :where(button, summary) { cursor: pointer; }
+:where(html[data-experience="data"]) :where(a, button) svg { flex: none; }
+:where(html[data-experience="data"]) svg, :where(html[data-experience="data"]) img { display: block; }
+:where(html[data-experience="data"]) img { max-inline-size: 100%; }
+:where(html[data-experience="data"]) [hidden] { display: none; }
+
+:where(html[data-experience="data"]) :where(a, button, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-ice-white);
+  outline-offset: 4px;
+}
+
+:where(html[data-experience="data"]) :where(.sr-only) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:where(html[data-experience="data"]) .wrap {
+  inline-size: min(var(--page-width), calc(100% - 2 * var(--gutter)));
+  margin-inline: auto;
+}
+
+:where(html[data-experience="data"]) .micro {
+  font: 400 var(--text-caption)/1.35 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-mono);
+}
+
+:where(html[data-experience="data"]) .accent { color: var(--color-electric-cobalt); }
+
+:where(html[data-experience="data"]) .action-link,
+:where(html[data-experience="data"]) .control-square {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  min-block-size: 44px;
+  color: var(--color-signal-orange);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-button);
+  background: transparent;
+  text-decoration: none;
+  transition: background-color var(--duration-control), color var(--duration-control), border-color var(--duration-control);
+}
+
+:where(html[data-experience="data"]) .action-link {
+  max-inline-size: 100%;
+  inline-size: fit-content;
+  padding: .65rem .85rem;
+  font: 400 .75rem/1.35 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: .075em;
+}
+
+:where(html[data-experience="data"]) .action-link--quiet, :where(html[data-experience="data"]) .control-square { color: var(--color-ice-white); border-color: var(--line-strong); }
+:where(html[data-experience="data"]) .control-square { inline-size: 44px; flex: none; padding: 0; }
+
+:where(html[data-experience="data"]) .framed { position: relative; border: 1px solid var(--line); }
+
+:where(html[data-experience="data"]) .framed::before, :where(html[data-experience="data"]) .framed::after {
+  position: absolute;
+  z-index: 1;
+  inline-size: 6px;
+  block-size: 6px;
+  background: var(--color-electric-cobalt);
+  pointer-events: none;
+  content: '';
+}
+
+:where(html[data-experience="data"]) .framed::before { inset: -3px auto auto -3px; }
+:where(html[data-experience="data"]) .framed::after { inset: auto -3px -3px auto; }
+
+@media (hover: hover) {
+  :where(html[data-experience="data"]) .action-link:hover, :where(html[data-experience="data"]) .control-square:hover { background: var(--color-carbon); border-color: var(--color-signal-orange); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:where([data-experience="data"]):has(.observatory[data-motion="running"]) { scroll-behavior: smooth; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:where([data-experience="data"]) { --duration-control: 0ms; }
+}
+
+:where(html[data-experience="data"]) .observatory[data-motion="paused"] { --duration-control: 0ms; }

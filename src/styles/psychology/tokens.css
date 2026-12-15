@@ -1,0 +1,72 @@
+@font-face {
+  font-family: Geist;
+  src: url('../../assets/fonts/geist.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  src: url('../../assets/fonts/atkinson-hyperlegible-next.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root:where([data-experience="psychology"]) {
+  --color-psychology-blue: #2855a6;
+  --gradient-psychology-blue: radial-gradient(140% 120% at 15% 0%, #386ac2 0%, #2855a6 60%);
+  --color-blue-action: #275bb6;
+  --color-blue-light: #7596cf;
+  --color-cream-paper: #f3f6fa;
+  --color-white: #fff;
+  --color-ink: #2a1d18;
+  --color-soft-ink: #3e312c;
+  --color-warm-gray: #645953;
+  --color-paper-divider: #e3ebf4;
+  --color-blue-soft: #dde9f7;
+  --color-blue-deep: #173a70;
+  --color-blue-ink: #214682;
+  --color-blue-white: #eff5ff;
+
+  --font-display: Geist, Arial, sans-serif;
+  --font-body: 'Atkinson Hyperlegible Next', Arial, sans-serif;
+  --text-eyebrow: 0.8125rem;
+  --text-nav: 0.9375rem;
+  --text-body: 1rem;
+  --text-heading: clamp(1.75rem, 1.38rem + 1.1vw, 2.25rem);
+  --text-statistic: clamp(2.25rem, 1.75rem + 1.35vw, 3.375rem);
+  --text-section-heading: clamp(2.25rem, 1.63rem + 1.95vw, 3.5rem);
+  --text-display: clamp(2.75rem, 1.65rem + 3.36vw, 4.25rem);
+  --leading-heading: 1.15;
+  --leading-section-heading: 1.05;
+  --tracking-heading: -0.02em;
+  --tracking-display: -0.03em;
+
+  --spacing-8: 0.5rem;
+  --spacing-12: 0.75rem;
+  --spacing-16: 1rem;
+  --spacing-20: 1.25rem;
+  --spacing-24: 1.5rem;
+  --spacing-32: 2rem;
+  --spacing-48: 3rem;
+  --spacing-64: 4rem;
+  --spacing-88: 5.5rem;
+  --radius-md: 6px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-3xl: 32px;
+  --radius-full: 9999px;
+  --shadow-subtle: 0 1px 3px #0000001a, 0 1px 2px -1px #0000001a;
+  --shadow-xl: 0 12px 30px #142e4f29;
+  --shadow-xl-3: 0 32px 64px -16px #102c5a73;
+  --shadow-xl-4: 0 18px 40px -18px #102c5a73;
+
+  --width: 80.5rem;
+  --gutter: clamp(1rem, 4.1vw, 4.5rem);
+  --section: clamp(3.25rem, 6vw, 5.5rem);
+  --header-height: 73px;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --control-motion: 220ms var(--ease);
+}

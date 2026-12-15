@@ -1,183 +1,93 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef } from 'react'
 import AnalyticsConsent from '../analytics/AnalyticsConsent.jsx'
+import ActionLink from '../content/ActionLink.jsx'
 import ModeSwitch from '../navigation/ModeSwitch.jsx'
+import BrandMonogram from '../navigation/BrandMonogram.jsx'
+import { Icon } from '../observatory/Marks.jsx'
 import { ANALYTICS_EVENTS, trackEvent } from '../../analytics/ga4.js'
 import { siteConfig } from '../../data/siteConfig.js'
 import { navigationByMode } from '../../data/navigation.js'
 
-export default function SiteShell({ children, mode, onModeChange }) {
-  const navigation = navigationByMode[mode] || []
-  const [activeHref, setActiveHref] = useState(navigation[0]?.href || '')
-  const progressRef = useRef(null)
+const networks = { instagram: 'Instagram', linkedin: 'LinkedIn', lattes: 'Lattes' }
 
-  useEffect(() => {
-    setActiveHref(navigationByMode[mode]?.[0]?.href || '')
+export default function SiteShell({ children, mode, paused, onModeChange }) {
+  const navigation = navigationByMode[mode]
+  const mobile = useRef(null)
+  const booking = siteConfig.psychology
 
-    const sections = (navigationByMode[mode] || [])
-      .map((item) => document.querySelector(item.href))
-      .filter(Boolean)
-
-    if (!sections.length || !('IntersectionObserver' in window)) return undefined
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
-
-        if (visible?.target?.id) setActiveHref(`#${visible.target.id}`)
-      },
-      { rootMargin: '-22% 0px -60% 0px', threshold: [0.08, 0.2, 0.45, 0.7] },
-    )
-
-    sections.forEach((section) => observer.observe(section))
-    return () => observer.disconnect()
-  }, [mode])
-
-  useEffect(() => {
-    let frame = null
-
-    const updateProgress = () => {
-      frame = null
-      const root = document.documentElement
-      const max = Math.max(root.scrollHeight - window.innerHeight, 1)
-      const progress = Math.min(Math.max(window.scrollY / max, 0), 1)
-      if (progressRef.current) progressRef.current.style.transform = `scaleX(${progress})`
-    }
-
-    const handleScroll = () => {
-      if (frame === null) frame = window.requestAnimationFrame(updateProgress)
-    }
-
-    updateProgress()
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    window.addEventListener('resize', handleScroll, { passive: true })
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll)
-      window.removeEventListener('resize', handleScroll)
-      if (frame !== null) window.cancelAnimationFrame(frame)
-    }
-  }, [mode])
-
-  useEffect(() => {
-    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (!finePointer || reducedMotion) return undefined
-
-    let frame = null
-    let pointerX = window.innerWidth / 2
-    let pointerY = window.innerHeight / 2
-
-    const paint = () => {
-      frame = null
-      document.documentElement.style.setProperty('--pointer-x', `${pointerX}px`)
-      document.documentElement.style.setProperty('--pointer-y', `${pointerY}px`)
-    }
-
-    const handlePointer = (event) => {
-      pointerX = event.clientX
-      pointerY = event.clientY
-      if (frame === null) frame = window.requestAnimationFrame(paint)
-    }
-
-    window.addEventListener('pointermove', handlePointer, { passive: true })
-    return () => {
-      window.removeEventListener('pointermove', handlePointer)
-      if (frame !== null) window.cancelAnimationFrame(frame)
-    }
-  }, [])
-
-  const renderNavigation = (className, label, navigationType) => (
-    <nav className={className} aria-label={label}>
-      {navigation.map((item) => (
-        <a
-          key={item.href}
-          href={item.href}
-          className={activeHref === item.href ? 'is-active' : undefined}
-          aria-current={activeHref === item.href ? 'location' : undefined}
-          onClick={() => trackEvent(ANALYTICS_EVENTS.sectionNavClick, {
-            section_id: item.href.replace('#', ''),
-            section_label: item.label,
-            navigation_type: navigationType,
-          })}
-        >
-          {item.label}
-        </a>
-      ))}
-    </nav>
-  )
-
-  const socialLink = (network, href, label) => (
+  const sections = (navigationType) => navigation.map(({ label, href }) => (
     <a
+      key={href}
       href={href}
-      target="_blank"
-      rel="noreferrer"
-      onClick={() => trackEvent(ANALYTICS_EVENTS.socialClick, {
-        social_network: network,
-        link_location: 'footer',
-      })}
-    >
-      {label}
-    </a>
-  )
+      onClick={() => {
+        if (navigationType === 'mobile') {
+          mobile.current.open = false
+          document.querySelector(href)?.focus({ preventScroll: true })
+        }
+        trackEvent(ANALYTICS_EVENTS.sectionNavClick, {
+          section_id: href.slice(1), section_label: label, navigation_type: navigationType,
+        })
+      }}
+    >{label}</a>
+  ))
 
   return (
-    <div className={`site-shell theme-${mode}`}>
-      <div className="ambient-pointer" aria-hidden="true" />
-      <div className="scroll-progress" aria-hidden="true">
-        <span ref={progressRef} />
-      </div>
-
-      <a className="skip-link" href="#conteudo-principal">
-        Ir para o conteúdo
-      </a>
-
-      <header className="site-header">
-        <div className="site-header__inner">
-          <a className="brand-lockup" href="#conteudo-principal" aria-label="Ricardo Maggessi — início da página">
-            <span className="brand-lockup__monogram" aria-hidden="true">RM</span>
-            <span className="brand-lockup__text">
-              <span className="brand-lockup__name">{siteConfig.brand.name}</span>
-              <span className="brand-lockup__descriptor">{siteConfig.brand.descriptor}</span>
-            </span>
+    <div className="observatory" data-motion={paused ? 'paused' : 'running'}>
+      <a className="skip-link" href="#conteudo-principal">Ir para o conteúdo</a>
+      <header className="header">
+        <div className="wrap header__inner">
+          <a className="brand" href="#conteudo-principal" aria-label="Ricardo Maggessi, início">
+            <BrandMonogram fallback={
+              <svg viewBox="0 0 34 32" width="30" height="29" fill="none" aria-hidden="true">
+              <path d="M2 28V4h7c9 0 9 12 0 12H3m7 0 8 12V4l7 10 7-10v24" stroke="currentColor" strokeWidth="1.55" strokeLinejoin="round" />
+            </svg>
+            } />
+            <span>Ricardo <br />Maggessi</span>
           </a>
-
-          {renderNavigation(
-            'section-nav',
-            `Navegação da experiência ${mode === 'psychology' ? 'Psicologia' : 'Dados'}`,
-            'desktop',
-          )}
-
-          <ModeSwitch mode={mode} onModeChange={onModeChange} />
-        </div>
-
-        <div className="mobile-nav-shell">
-          {renderNavigation(
-            'section-nav-mobile',
-            `Seções da experiência ${mode === 'psychology' ? 'Psicologia' : 'Dados'}`,
-            'mobile',
-          )}
+          <nav className="section-nav micro" aria-label="Seções da experiência">{sections('desktop')}</nav>
+          <ModeSwitch mode={mode} onModeChange={(target) => {
+            if (mobile.current) mobile.current.open = false
+            onModeChange(target)
+          }} />
+          <a href="#contato" className="header__contact action-link">Contato <Icon type="external" size={14} /></a>
+          <details className="mobile-nav" ref={mobile} onKeyDown={(event) => {
+            if (event.key === 'Escape' && mobile.current.open) {
+              mobile.current.open = false
+              mobile.current.querySelector('summary').focus()
+            }
+          }}>
+            <summary aria-label="Menu de seções"><Icon type="menu" /></summary>
+            <nav className="micro" aria-label="Seções da experiência">{sections('mobile')}<a href="#contato" onClick={() => {
+              mobile.current.open = false
+              document.getElementById('contato').focus({ preventScroll: true })
+            }}>Contato</a></nav>
+          </details>
         </div>
       </header>
-
-      <main id="conteudo-principal">{children}</main>
-
-      <footer className="site-footer">
-        <div className="site-footer__inner">
+      <main id="conteudo-principal" tabIndex={-1}>{children}</main>
+      <footer className="site-footer" id="contato" tabIndex={-1}>
+        <div className="wrap site-footer__body">
           <div>
-            <strong>{siteConfig.brand.name}</strong>
-            <span>{siteConfig.brand.signature}</span>
+            <p className="micro">Ricardo Maggessi</p>
+            <h2>{mode === 'data' ? 'Vamos Construir' : 'Contato'}<span className="accent">.</span></h2>
           </div>
-          <nav className="footer-links" aria-label="Perfis profissionais">
-            {socialLink('instagram', siteConfig.contact.social.instagram, 'Instagram')}
-            {socialLink('linkedin', siteConfig.contact.social.linkedin, 'LinkedIn')}
-            {socialLink('lattes', siteConfig.contact.social.lattes, 'Lattes')}
-          </nav>
+          <div className="site-footer__links">
+            <nav aria-label="Perfis profissionais">
+              {Object.entries(siteConfig.contact.social).map(([key, href]) => (
+                <a key={key} href={href} target="_blank" rel="noreferrer"
+                  onClick={() => trackEvent(ANALYTICS_EVENTS.socialClick, { social_network: key, link_location: 'footer' })}>
+                  {networks[key]} <Icon type="external" size={15} />
+                </a>
+              ))}
+            </nav>
+            {mode === 'data' && <ActionLink messageKey="dataGeneral">Conversar sobre um projeto</ActionLink>}
+            {mode === 'psychology' && booking.bookingEnabled && booking.crp && (
+              <ActionLink messageKey={booking.bookingMessageKey}>Agendar consulta</ActionLink>
+            )}
+          </div>
+          <div className="site-footer__base"><p>{siteConfig.brand.signature}</p><AnalyticsConsent /></div>
         </div>
       </footer>
-
-      <AnalyticsConsent />
     </div>
   )
 }

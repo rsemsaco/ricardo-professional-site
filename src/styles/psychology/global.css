@@ -1,0 +1,95 @@
+:where(html[data-experience="psychology"]) * { box-sizing: border-box; }
+
+html:where([data-experience="psychology"]) {
+  color-scheme: light;
+  scroll-padding-block-start: calc(var(--header-height) + 14px);
+}
+
+:where(html[data-experience="psychology"]) body {
+  margin: 0;
+  background: var(--color-cream-paper);
+  color: var(--color-ink);
+  font: 400 var(--text-body)/1.5 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+:where(html[data-experience="psychology"]) :where(h1, h2, h3, p, figure, blockquote, dl, dd, ol, ul) { margin: 0; }
+:where(html[data-experience="psychology"]) :where(ol, ul) { padding: 0; }
+:where(html[data-experience="psychology"]) :where(h1, h2, h3, p, dd, blockquote) { overflow-wrap: break-word; }
+
+:where(html[data-experience="psychology"]) :where(h1, h2, h3) {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: var(--tracking-heading);
+}
+
+:where(html[data-experience="psychology"]) h1 {
+  font-size: var(--text-display);
+  line-height: 1;
+  letter-spacing: var(--tracking-display);
+}
+
+:where(html[data-experience="psychology"]) h2 {
+  font-size: var(--text-section-heading);
+  line-height: var(--leading-section-heading);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+:where(html[data-experience="psychology"]) h3 {
+  font-size: var(--text-heading);
+  line-height: var(--leading-heading);
+}
+
+:where(html[data-experience="psychology"]) :where(img, svg) { display: block; }
+:where(html[data-experience="psychology"]) img { max-inline-size: 100%; }
+:where(html[data-experience="psychology"]) a { color: inherit; }
+:where(html[data-experience="psychology"]) button { color: inherit; font: inherit; }
+:where(html[data-experience="psychology"]) :where(button, summary) { cursor: pointer; }
+:where(html[data-experience="psychology"]) [hidden] { display: none; }
+
+:where(html[data-experience="psychology"]) :where(a, button, summary, [tabindex]):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+:where(html[data-experience="psychology"]) :where(a, button) svg { flex: none; }
+
+:where(html[data-experience="psychology"]) .wrap {
+  inline-size: min(var(--width), calc(100% - var(--gutter) * 2));
+  margin-inline: auto;
+}
+
+:where(html[data-experience="psychology"]) .eyebrow {
+  font: 500 var(--text-eyebrow)/1.25 var(--font-body);
+  letter-spacing: .025em;
+}
+
+:where(html[data-experience="psychology"]) .blue-field {
+  color: var(--color-white);
+  background-color: var(--color-psychology-blue);
+  background-image: url("data:image/svg+xml,%3Csvg width='160' height='160' viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.68' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.15'/%3E%3C/svg%3E"), var(--gradient-psychology-blue);
+  background-blend-mode: soft-light, normal;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:where([data-experience="psychology"]) { scroll-behavior: smooth; }
+
+  :where(html[data-experience="psychology"]) ::view-transition-group(root) { animation-duration: 560ms; }
+  :where(html[data-experience="psychology"]) ::view-transition-old(root) { animation: 560ms ease-out both route-out; }
+  :where(html[data-experience="psychology"]) ::view-transition-new(root) { animation: 560ms var(--ease) both route-in; }
+  :where(html[data-experience="psychology"]) ::view-transition-group(rm-header) { animation-duration: 1ms; }
+
+  @keyframes route-out {
+    to { opacity: .65; transform: translateX(-16px) scale(.988); }
+  }
+
+  @keyframes route-in {
+    from { clip-path: ellipse(8% 26% at 100% 34%); }
+    to { clip-path: ellipse(152% 150% at 100% 34%); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:where([data-experience="psychology"]) { --control-motion: 0ms; }
+}

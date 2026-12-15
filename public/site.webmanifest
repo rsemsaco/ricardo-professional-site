@@ -5,5 +5,7 @@
   "display": "standalone",
   "background_color": "#F4F0E8",
   "theme_color": "#172A3A",
-  "icons": []
+  "icons": [
+    { "src": "./favicon-rm.png", "sizes": "64x64", "type": "image/png", "purpose": "any" }
+  ]
 }

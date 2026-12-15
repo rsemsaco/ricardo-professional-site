@@ -95,7 +95,7 @@ export function getDefaultActionAnalytics(messageKey, href) {
     return {
       eventName: ANALYTICS_EVENTS.courseInterest,
       params: {
-        course_name: 'PsIcologiA',
+        course_name: 'PsicologIA',
         course_type: 'course_in_development',
         destination: 'whatsapp_interest',
       },

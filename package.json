@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/emit-route-pages.mjs",
     "preview": "vite preview",
     "check": "npm run build"
   },
@@ -15,7 +15,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "6.1.1",
-    "vite": "8.2.2"
+    "vite": "8.4.4"
   },
   "engines": {
     "node": ">=22.12.0"
