@@ -138,20 +138,20 @@ export const dataContent = {
   ],
   skills: [
     {
-      title: 'Cloud & Development',
-      items: ['Google Cloud Console', 'Cloud Run', 'Firebase', 'Cloud Functions', 'Vertex AI'],
+      title: 'Artificial Intelligence & Knowledge Systems',
+      items: ['LLMs', 'Agentes de IA', 'RAG', 'Ontologias', 'Embeddings', 'Bancos vetoriais', 'Bases semânticas', 'APIs de IA', 'Vertex AI', 'Gemini'],
     },
     {
-      title: 'Automation',
-      items: ['Power Automate', 'Google Apps Script', 'Google Workspace', 'Automação de processos'],
+      title: 'Data Science & Analytics',
+      items: ['Arquitetura de dados', 'Data Cleaning', 'Estruturação de bases', 'Estatística aplicada', 'Análise exploratória', 'Indicadores', 'Dashboards', 'Visualização de dados', 'Metodologia científica'],
     },
     {
-      title: 'Artificial Intelligence',
-      items: ['Codex', 'Ambiente GPT', 'IA generativa', 'Gemini', 'Modelos de linguagem', 'Bancos vetoriais'],
+      title: 'Digital Product & Cloud',
+      items: ['Arquitetura de produtos', 'Levantamento de requisitos', 'Prototipagem', 'Desenvolvimento de MVPs', 'Integração de APIs', 'Firebase', 'Google Cloud', 'Cloud Run', 'Cloud Functions'],
     },
     {
-      title: 'Data',
-      items: ['Estruturação de bancos', 'Análise de dados', 'Dashboards', 'Indicadores', 'Arquitetura da informação', 'Tratamento de dados'],
+      title: 'Automation & Business Processes',
+      items: ['Mapeamento de processos', 'Automação de workflows', 'Power Automate', 'Google Apps Script', 'Google Workspace', 'Integração de ferramentas', 'Otimização operacional'],
     },
   ],
   computingEducation: {
