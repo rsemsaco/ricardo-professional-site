@@ -1,8 +1,8 @@
 export const navigationByMode = {
   psychology: [
     { label: 'Abordagem', href: '#abordagem' },
-    { label: 'Atendimentos', href: '#atendimentos' },
-    { label: 'Experiência', href: '#experiencia' },
+    { label: 'Psicoterapia', href: '#atendimentos' },
+    { label: 'Temas clínicos', href: '#experiencia' },
     { label: 'Formação', href: '#formacao' },
     { label: 'Pesquisa', href: '#pesquisa' },
   ],

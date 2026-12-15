@@ -12,7 +12,7 @@ export const siteConfig = {
     bookingEnabled: false,
     bookingMessageKey: 'psychologyBooking',
     pendingNotice:
-      'A área de atendimento profissional está em pré-lançamento e será ativada após atualização e validação das informações profissionais.',
+      'Minha formação profissional em Psicologia pela Universidade de São Paulo está em andamento. As informações desta página têm caráter acadêmico e educativo. Não ofereço atendimentos psicológicos independentes neste momento.',
   },
   contact: {
     whatsapp: '5511914067030',

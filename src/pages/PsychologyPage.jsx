@@ -18,7 +18,7 @@ export default function PsychologyPage() {
         title={canBook ? content.hero.title : <>Psicologia que<br className="hero-desktop-break" /> acontece na relação.</>}
         text="Compreender nossas emoções, comportamentos e relações também é compreender nossa história. Minha trajetória na Psicologia reúne formação clínica pela USP, experiência hospitalar e pesquisa científica, com um olhar atento à singularidade de cada pessoa."
         primary={canBook ? { label: 'Agendar consulta', messageKey: bookingMessageKey } : { ...content.hero.secondaryCta, label: 'Conheça minha abordagem' }}
-        secondary={canBook ? content.hero.secondaryCta : { label: 'Sobre os atendimentos', href: '#atendimentos' }}
+        secondary={canBook ? content.hero.secondaryCta : { label: 'Entenda a psicoterapia', href: '#atendimentos' }}
       >
         <PsychologyPortrait />
       </Hero>
@@ -94,9 +94,23 @@ export default function PsychologyPage() {
               <DisclosureList items={content.modalities.items} />
             </>
           ) : (
-            <Heading label="Área clínica · pré-lançamento" title="Psicoterapia em breve">{pendingNotice}</Heading>
+            <>
+              <Heading label={content.therapy.eyebrow} title={content.therapy.title}>
+                {content.therapy.intro}
+              </Heading>
+              <DisclosureList items={content.therapy.steps} />
+              <div className="therapy-notice">
+                <h3>{content.therapy.noticeTitle}</h3>
+                <p>{pendingNotice}</p>
+              </div>
+            </>
           )}
         </div>
+      </section>
+
+      <section className="wrap editorial-section split-section therapy-faq" id="perguntas-frequentes" aria-labelledby="therapy-faq-title" tabIndex={-1}>
+        <Heading id="therapy-faq-title" title={content.therapy.faqTitle} />
+        <DisclosureList items={content.therapy.faq} />
       </section>
     </>
   )

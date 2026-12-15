@@ -190,6 +190,49 @@ export const psychologyContent = {
     title: 'Cuidar também passa por compartilhar conhecimento.',
     text: 'Professor no Curso de Gestão em Psicologia Hospitalar do HCor, ministrando o módulo de Inovação e Novas Tecnologias, além de experiência com treinamentos, seminários e atividades formativas.',
   },
+  therapy: {
+    eyebrow: 'Sobre a psicoterapia',
+    title: 'Como acontece um processo terapêutico?',
+    intro: 'Cada processo terapêutico é singular. De modo geral, a psicoterapia envolve a compreensão da história de vida, a construção de objetivos e a exploração de novas possibilidades de lidar com as experiências cotidianas.',
+    steps: [
+      {
+        title: 'Conhecer sua história',
+        text: 'Os primeiros encontros são dedicados à compreensão das suas experiências, necessidades e expectativas.',
+      },
+      {
+        title: 'Compreender padrões',
+        text: 'Identificar como determinados comportamentos, sentimentos e relações se manifestam no cotidiano.',
+      },
+      {
+        title: 'Construir possibilidades',
+        text: 'Explorar novas respostas e formas de se relacionar, respeitando o seu contexto.',
+      },
+      {
+        title: 'Acompanhar o processo',
+        text: 'Revisitar objetivos e mudanças ao longo do acompanhamento, considerando as necessidades individuais.',
+      },
+    ],
+    noticeTitle: 'Formação clínica supervisionada',
+    faqTitle: 'Perguntas frequentes sobre psicoterapia',
+    faq: [
+      {
+        title: 'Preciso ter um diagnóstico para fazer terapia?',
+        text: 'Não. A psicoterapia também pode ser buscada por pessoas que desejam compreender melhor suas emoções, relações e experiências.',
+      },
+      {
+        title: 'O que acontece na primeira sessão?',
+        text: 'É um momento inicial de escuta, compreensão da demanda, esclarecimento de dúvidas e avaliação da adequação do acompanhamento.',
+      },
+      {
+        title: 'O atendimento é confidencial?',
+        text: 'O sigilo profissional é um princípio fundamental da Psicologia, observados os limites éticos e legais aplicáveis.',
+      },
+      {
+        title: 'Quanto tempo dura um acompanhamento?',
+        text: 'A duração varia de acordo com as necessidades, os objetivos e as características de cada processo.',
+      },
+    ],
+  },
   finalCta: {
     eyebrow: 'Psicoterapia',
     title: 'Talvez você não precise chegar à terapia sabendo exatamente o que dizer.',
